@@ -1,0 +1,50 @@
+[
+  {
+    "id": "student",
+    "label": "Student",
+    "tagline": "Find your voice and your people",
+    "pitch": "Beat stage fear, join a circle that has your back, and lead something you care about. Everything is free.",
+    "primaryCta": { "label": "Find my circle", "href": "/guide" },
+    "highlights": [
+      { "title": "Speak with confidence", "body": "Weekly small-group fluency coaching and impromptu debates.", "href": "/initiatives?category=speaking" },
+      { "title": "Live competitions", "body": "Register for debates, mixers and challenges in two taps.", "href": "/events" },
+      { "title": "Ask the AI Guide", "body": "Tell it about yourself and get the right initiatives.", "href": "/guide" }
+    ]
+  },
+  {
+    "id": "college",
+    "label": "College",
+    "tagline": "Bring InteractUp to your campus",
+    "pitch": "Start a chapter, host speaking showcases and give students a community that runs all year.",
+    "primaryCta": { "label": "Start a chapter", "href": "/colleges" },
+    "highlights": [
+      { "title": "45+ colleges already in", "body": "See how campus chapters run and what they deliver.", "href": "/colleges" },
+      { "title": "Showcases on campus", "body": "Debates and speaking events your students lead.", "href": "/events" },
+      { "title": "Our impact", "body": "Numbers and stories from across India.", "href": "/impact" }
+    ]
+  },
+  {
+    "id": "brand",
+    "label": "Brand",
+    "tagline": "Reach 5,000+ ambitious students",
+    "pitch": "Sponsor competitions, run campus activations and hire from a community of motivated young leaders.",
+    "primaryCta": { "label": "Partner with us", "href": "/brands" },
+    "highlights": [
+      { "title": "Sponsorship tiers", "body": "From one event to a national season.", "href": "/brands" },
+      { "title": "Who you reach", "body": "Students, MBAs, CAs and young professionals in 45+ colleges.", "href": "/impact" },
+      { "title": "Talk to the team", "body": "Get a proposal within a week.", "href": "/brands#contact" }
+    ]
+  },
+  {
+    "id": "founder",
+    "label": "Founder",
+    "tagline": "Build with people who show up",
+    "pitch": "Co-create startup ideas, find teammates and pitch to a community that backs builders.",
+    "primaryCta": { "label": "Submit your pitch", "href": "/initiatives?category=startup" },
+    "highlights": [
+      { "title": "Blueprint Syndicate", "body": "Co-lead startup projects with other builders.", "href": "/initiatives?category=startup" },
+      { "title": "Mind Nutrients", "body": "Swap one hard skill a week with sharp peers.", "href": "/initiatives?category=career" },
+      { "title": "Join the community", "body": "Weekend debates and every new opportunity.", "href": "/initiatives" }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "InteractUp",
+  "tagline": "You don't have to be great to start, but you have to start to be great.",
+  "description": "A national youth community where students conquer stage fear, build real friendships and lead initiatives. 100% free to join.",
+  "stats": [
+    { "value": 5000, "suffix": "+", "label": "Students empowered" },
+    { "value": 45, "suffix": "+", "label": "Partner colleges" },
+    { "value": 120, "suffix": "+", "label": "Speaking and debate showcases" },
+    { "value": 14, "suffix": "+", "label": "Active initiatives" }
+  ],
+  "links": {
+    "whatsappCommunity": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0",
+    "whatsappContact": "https://wa.me/918383848516",
+    "partnerForm": "https://forms.gle/EJ5njy2RpcLyCZdo7",
+    "pitchDeckForm": "https://forms.gle/HYiU5XBBmQqhFTzx6"
+  }
+}
