@@ -87,6 +87,7 @@ export default function BrandsPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeader title="Send your brief" lead="Tell us who you want to reach. We reply on WhatsApp, usually within a few days." />
           <InquiryForm
+            kind="brand"
             heading="Hi InteractUp, we would like to partner with you."
             submitLabel="Send on WhatsApp"
             fields={[

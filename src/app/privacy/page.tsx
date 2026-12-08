@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "Forms on this site",
-    body: "The college, brand, volunteer and contact forms do not send anything by themselves. They open WhatsApp with your details filled in, and nothing reaches InteractUp until you press send. We use what you send only to reply to you.",
+    body: "When you submit the college, brand, volunteer or contact form, your details are saved in InteractUp's database (hosted by Supabase) and WhatsApp opens with them filled in. Only the InteractUp team can read them. We use them only to reply to you and never sell or share them.",
   },
   {
     title: "Google Forms and WhatsApp groups",

@@ -61,6 +61,7 @@ export default function VolunteerPage() {
             </ol>
           </div>
           <InquiryForm
+            kind="volunteer"
             heading="Hi InteractUp! I want to volunteer and become a Core Committee member. Is there space, and how does Round 1 work?"
             fields={[
               { name: "name", label: "Your name", required: true, autoComplete: "name" },

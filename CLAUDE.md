@@ -20,7 +20,9 @@ Avoid the dark stage/spotlight/theatre look; several competing entries already u
 - Next.js 16 (App Router, Turbopack, Cache Components on) + TypeScript. Read node_modules/next/dist/docs before using unfamiliar APIs.
 - Tailwind CSS v4, shadcn/ui (base-nova style, built on @base-ui/react: use `render` props, not Radix `asChild`)
 - motion (`motion/react`) for animation, lucide-react icons
-- Planned: Supabase for inquiry forms, Gemini API (free tier) for the AI Guide, Vercel hosting
+- Supabase (project omshnvxhetxjxoicpryx): `inquiries` table, insert-only for the publishable key; schema in `supabase/migrations/`. Server action `src/lib/inquiries.ts`; env vars in `.env.example`.
+- GitHub: https://github.com/AbhishekPandey23/interactup (push `main`)
+- Planned: Gemini API (free tier) for the AI Guide, Vercel hosting
 
 ## Structure
 - `src/content/*.json`: ALL site copy and data. Edit content here, never hard-code it in components.
@@ -44,7 +46,7 @@ Avoid the dark stage/spotlight/theatre look; several competing entries already u
 ## Build plan (tick as done)
 - [x] Day 1 (Dec 4/7): scaffold, theme, content JSON, Home (hero, role picker, impact counters, previews), page stubs
 - [x] Day 2 (Dec 8): full page map (all routes above, content refreshed from the live site), initiative filters with `?category=` + detail pages, events with countdown and .ics (shown once dates exist), quiz, speaker booth, streak ladder, LinkedIn post builder, gallery, cost estimator
-- [ ] Day 3: inquiry forms -> Supabase (server action) in addition to the WhatsApp handoff; success states
+- [x] Day 3 (Dec 8): inquiry forms save to Supabase (server action, honeypot, insert-only RLS) and hand off to WhatsApp; verified a real insert. Add the same two NEXT_PUBLIC_SUPABASE_* env vars on Vercel.
 - [ ] Day 4: AI Guide: chat on `/guide` using Gemini, recommends initiatives from initiatives.json, drafts a WhatsApp join message; the quiz stays as the fallback
 - [ ] Day 5: page transitions and scroll animations, full mobile pass
 - [ ] Day 6: Lighthouse 90+, accessibility, SEO + OG images, deploy to Vercel

@@ -48,6 +48,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-2xl font-bold">Send a message</h2>
             <InquiryForm
+              kind="contact"
               className="mt-4"
               heading="Hi InteractUp!"
               fields={[

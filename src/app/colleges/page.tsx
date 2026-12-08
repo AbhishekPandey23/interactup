@@ -228,6 +228,7 @@ export default function CollegesPage() {
             lead="Share your cohort details and we will send a custom itinerary and quote on WhatsApp."
           />
           <InquiryForm
+            kind="college"
             heading="Hi InteractUp, we would like a proposal for the University Immersion Program."
             submitLabel="Send on WhatsApp"
             fields={[
