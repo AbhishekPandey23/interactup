@@ -62,8 +62,20 @@ export type SiteContent = {
   name: string;
   tagline: string;
   description: string;
-  hero: { headline: string[]; lead: string; proof: string[]; sceneHint: string };
+  hero: {
+    /** Small mono line above the headline */
+    caption: string;
+    /** "Find your" + a pill around "voice", then a second coral line */
+    headline: { lead: string; pill: string; line2: string };
+    lead: string;
+    proof: string[];
+    /** Text that runs around the round sticker */
+    badge: string;
+    sceneHint: string;
+  };
   mission: string;
+  /** The closing block above the footer links */
+  footer: { caption: string; closing: [string, string]; sub: string };
   stats: Stat[];
   contact: {
     phoneDisplay: string;
@@ -112,11 +124,12 @@ export type ImmersionContent = {
   minCohort: number;
   cycle: { title: string; body: string }[];
   competencies: string[];
-  workshops: { title: string; body: string }[];
-  assessment: { body: string; dimensions: string[] };
+  workshops: { title: string; body: string; image?: string }[];
+  /** sampleScores: 0 to 1 per dimension, drawn as an example profile */
+  assessment: { body: string; dimensions: string[]; shortLabels: string[]; sampleScores: number[]; sampleNote: string };
   marketChallenge: { title: string; body: string; skills: string[] };
   evenings: { title: string; body: string }[];
-  schedule: { title: string; days: string; body: string }[];
+  schedule: { title: string; days: string; body: string; upTo: number }[];
   included: string[];
   outcomes: string[];
   pathways: { title: string; body: string }[];
@@ -162,7 +175,19 @@ export type SpeakContent = {
 
 type Tile = { title: string; body: string };
 
+export type JourneyChapter = {
+  id: "join" | "speak" | "circle" | "win" | "lead";
+  short: string;
+  title: string;
+  body: string;
+  cta: { label: string; href: string };
+};
+
 export type HomeContent = {
+  heroSwitch: { label: string };
+  journey: { title: string; lead: string; chapters: JourneyChapter[] };
+  /** One big scroll-lit sentence; words in `highlight` turn coral */
+  statement: { text: string; highlight: string[] };
   story: {
     title: string;
     lead: string;
@@ -188,4 +213,14 @@ export type QuizContent = {
   byPriority: Record<string, string[]>;
   byProfile: Record<string, string[]>;
   commitmentNotes: Record<string, string>;
+};
+
+/** Per-page story lines: one scroll-lit sentence per page, with the words that turn coral. */
+export type PageStories = Record<"about" | "impact" | "volunteer" | "brands" | "founders", { statement: string; highlight: string[] }> & {
+  /** Short lists used on inner pages */
+  extras: {
+    aboutHow: { title: string; body: string }[];
+    speakSteps: { title: string; body: string }[];
+    eventFormats: string[];
+  };
 };

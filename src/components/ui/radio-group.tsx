@@ -1,37 +1,51 @@
-"use client"
+"use client";
 
-import { Radio as RadioPrimitive } from "@base-ui/react/radio"
-import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
-import { cn } from "cn"
+import { createContext, useContext, useId, type ComponentProps, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
+// Built on native radio inputs, so arrow keys, focus and screen readers work the way browsers already do.
+
+type Ctx = { name: string; value: string; onValueChange?: (value: string) => void };
+const RadioContext = createContext<Ctx | null>(null);
+
+export function RadioGroup({
+  value,
+  onValueChange,
+  className,
+  children,
+  ...props
+}: Omit<ComponentProps<"div">, "onChange"> & {
+  value: string;
+  onValueChange?: (value: string) => void;
+  children: ReactNode;
+}) {
+  const name = useId();
   return (
-    <RadioGroupPrimitive
-      data-slot="radio-group"
-      className={cn("grid w-full gap-2", className)}
-      {...props}
-    />
-  )
+    <RadioContext.Provider value={{ name, value, onValueChange }}>
+      <div role="radiogroup" className={cn("grid w-full gap-2", className)} {...props}>
+        {children}
+      </div>
+    </RadioContext.Provider>
+  );
 }
 
-function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
+export function RadioGroupItem({ value, className, ...props }: Omit<ComponentProps<"input">, "type" | "checked" | "name">) {
+  const ctx = useContext(RadioContext);
+  if (!ctx) throw new Error("RadioGroupItem must be inside RadioGroup");
   return (
-    <RadioPrimitive.Root
-      data-slot="radio-group-item"
+    <input
+      type="radio"
+      name={ctx.name}
+      value={value}
+      checked={ctx.value === value}
+      onChange={() => ctx.onValueChange?.(String(value))}
       className={cn(
-        "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full border border-input outline-none group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary",
+        "grid size-4 shrink-0 cursor-pointer appearance-none place-content-center rounded-full border border-input bg-card transition-[border-color,box-shadow] outline-none",
+        "before:size-2 before:scale-0 before:rounded-full before:bg-primary-foreground before:transition-transform checked:border-primary checked:bg-primary checked:before:scale-100",
+        "focus-visible:ring-3 focus-visible:ring-ring/50",
         className
       )}
       {...props}
-    >
-      <RadioPrimitive.Indicator
-        data-slot="radio-group-indicator"
-        className="flex size-4 items-center justify-center"
-      >
-        <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground" />
-      </RadioPrimitive.Indicator>
-    </RadioPrimitive.Root>
-  )
+    />
+  );
 }
-
-export { RadioGroup, RadioGroupItem }

@@ -2,8 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { CostEstimator } from "@/components/colleges/cost-estimator";
+import { BentoGrid, BentoTile, GlowBackdrop } from "@/components/home/bento";
+import { CohortPlanner } from "@/components/colleges/cohort-planner";
+import { CycleRing } from "@/components/colleges/cycle-ring";
+import { Marquee } from "@/components/site/marquee";
+import { Radar } from "@/components/colleges/radar";
+import { SectionRail } from "@/components/site/section-rail";
+import { ParallaxImage } from "@/components/motion/parallax-image";
 import { InquiryForm } from "@/components/site/inquiry-form";
+import { pageNumber } from "@/components/site/nav-links";
+import { NumberTag } from "@/components/site/number-tag";
 import { Section, SectionHeader } from "@/components/site/section";
 import { immersionContent as c } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -13,107 +21,153 @@ export const metadata: Metadata = {
   description: c.lead,
 };
 
+const SECTIONS = [
+  { id: "approach", label: "Method" },
+  { id: "workshops", label: "Workshops" },
+  { id: "assessment", label: "Assessment" },
+  { id: "market-challenge", label: "Market" },
+  { id: "evenings", label: "Delhi" },
+  { id: "estimate", label: "Plan and cost" },
+  { id: "included", label: "Included" },
+  { id: "after", label: "After" },
+  { id: "proposal", label: "Proposal" },
+];
+
+/** A numbered list with hairlines between rows, like a spec sheet. */
+function SpecList({ title, items, tone }: { title: string; items: string[]; tone: "primary" | "violet" }) {
+  return (
+    <div>
+      <h3 className="label-mono text-muted-foreground">{title}</h3>
+      <ol className="mt-4 border-t border-foreground/15">
+        {items.map((item, i) => (
+          <li key={item} className="flex items-baseline gap-4 border-b border-foreground/15 py-3.5">
+            <span className={cn("font-mono text-xs font-semibold", tone === "primary" ? "text-primary" : "text-violet")}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="text-lg font-medium tracking-tight">{item}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function CollegesPage() {
+  const place = pageNumber("/colleges");
+  const [main, wide, ...small] = c.workshops;
+
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-12 pb-10 sm:px-6 sm:pt-16 lg:grid-cols-2">
+      {/* Intro: the promise on the left, a small stack of real photos on the right */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <p className="text-sm font-semibold text-college">For deans, IQAC and placement cells</p>
-          <h1 className="mt-2 text-4xl font-bold text-balance sm:text-5xl">Where classroom theory meets the real world</h1>
-          <p className="mt-4 text-lg text-pretty text-muted-foreground">{c.lead}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <p className="label-mono text-muted-foreground">
+            <span className="mr-2 text-foreground">({place?.label})</span>For colleges · deans, IQAC and placement cells
+          </p>
+          <h1 className="mt-4 text-5xl leading-[0.95] text-balance sm:text-7xl">
+            Where theory meets the{" "}
+            <span className="inline-block rounded-full bg-violet px-[0.2em] pb-[0.05em] text-violet-foreground">real world</span>.
+          </h1>
+          <p className="mt-5 text-lg text-pretty text-muted-foreground">{c.lead}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
             <a href="#proposal" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full bg-college px-6 text-base hover:bg-college/90")}>
               Request a proposal
             </a>
             <a href="#estimate" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-full px-6 text-base")}>
-              Estimate the cost
+              Plan your cohort
             </a>
           </div>
         </div>
-        <div className="relative aspect-[880/657] overflow-hidden rounded-3xl">
-          <Image
-            src="/images/immersion/pitch.jpg"
-            alt="A student presenting a business pitch on stage"
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
+        <div aria-hidden className="relative mx-auto aspect-[5/4] w-full max-w-lg">
+          <div className="absolute inset-x-[6%] top-0 bottom-[14%] overflow-hidden rounded-[2rem] shadow-2xl ring-4 ring-card">
+            <Image src="/images/immersion/pitch.jpg" alt="" fill priority sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+          </div>
+          <div className="absolute bottom-0 left-0 w-[42%] -rotate-6 overflow-hidden rounded-2xl shadow-xl ring-4 ring-card">
+            <Image src="/images/immersion/market-challenge.jpg" alt="" width={880} height={657} sizes="16rem" className="h-auto w-full" />
+          </div>
+          <div className="absolute right-0 bottom-[4%] w-[38%] rotate-3 overflow-hidden rounded-2xl shadow-xl ring-4 ring-card">
+            <Image src="/images/immersion/evening.jpg" alt="" width={880} height={657} sizes="14rem" className="h-auto w-full" />
+          </div>
+          <NumberTag n={Number(place?.number ?? 8)} className="absolute -top-3 right-[2%] h-12 min-w-14 text-lg" />
         </div>
       </section>
 
+      {/* The programme at a glance, as one spec strip */}
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {c.facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col rounded-2xl border border-border bg-card p-4">
-              <dt className="text-sm text-muted-foreground">{fact.label}</dt>
-              <dd className="mt-1 font-semibold">{fact.value}</dd>
+        <dl className="grid grid-cols-2 overflow-hidden rounded-3xl bg-foreground text-background md:grid-cols-4">
+          {c.facts.map((fact, i) => (
+            <div
+              key={fact.label}
+              className={cn(
+                "flex flex-col p-5 sm:p-6",
+                i % 2 === 1 && "border-l border-background/15",
+                i === 2 && "md:border-l md:border-background/15",
+                i > 1 && "border-t border-background/15 md:border-t-0"
+              )}
+            >
+              <dt className="label-mono text-background/60">{fact.label}</dt>
+              <dd className="order-first font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">{fact.value}</dd>
             </div>
           ))}
         </dl>
       </div>
 
       <Section id="approach">
-        <SectionHeader
-          title="How students learn"
-          lead="Every module runs the same four-step cycle, so habits form and progress can be measured."
-        />
-        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {c.cycle.map((step, index) => (
-            <li key={step.title} className="rounded-2xl border border-border bg-card p-5">
-              <span className="grid size-9 place-items-center rounded-full bg-college-soft text-sm font-bold text-college-soft-foreground">
-                {index + 1}
-              </span>
-              <h3 className="mt-3 font-semibold">{step.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-        <h3 className="mt-12 text-xl font-semibold">Twelve competencies, for management, engineering, law and liberal arts cohorts</h3>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {c.competencies.map((item) => (
-            <li key={item} className="rounded-full bg-muted px-3 py-1.5 text-sm">
-              {item}
-            </li>
-          ))}
-        </ul>
+        <SectionHeader index={1} kicker="Method" title="How students learn" lead="One four-step cycle in every module, so habits form and progress can be measured." />
+        <div className="mt-12">
+          <CycleRing steps={c.cycle} />
+        </div>
+        <p className="label-mono mt-16 mb-4 text-muted-foreground">12 competencies · management, engineering, law and liberal arts</p>
+        <Marquee items={c.competencies} label="Competencies" />
       </Section>
 
-      <Section id="workshops" className="bg-secondary/60">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <SectionHeader title="Workshops and performance arenas" lead="Expert-led sessions paired with competitive formats." />
-            <div className="relative mt-8 aspect-[880/491] overflow-hidden rounded-3xl">
-              <Image
-                src="/images/immersion/workshop.jpg"
-                alt="Students collaborating in a leadership workshop"
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
+      <Section id="workshops" className="relative isolate">
+        <GlowBackdrop className="opacity-60" />
+        <SectionHeader index={2} kicker="Workshops" title="Workshops and arenas" lead="Expert-led sessions, paired with formats where students compete." />
+        <BentoGrid className="mt-10">
+          <BentoTile size="large" tone="solid" className="bg-card p-0 ring-1 ring-border sm:p-0">
+            {main.image && <ParallaxImage src={main.image} alt="" sizes="(min-width: 1024px) 50vw, 100vw" className="min-h-56 flex-1" />}
+            <div className="p-5 sm:p-6">
+              <p className="label-mono text-muted-foreground">01 · Workshop</p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{main.title}</h3>
+              <p className="mt-1 text-muted-foreground">{main.body}</p>
             </div>
-          </div>
-          <ul className="grid content-start gap-4 sm:grid-cols-2">
-            {c.workshops.map((item) => (
-              <li key={item.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                <h3 className="font-semibold">{item.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+          </BentoTile>
+          <BentoTile size="wide" tone="solid" className="bg-card p-0 ring-1 ring-border sm:p-0">
+            <div className="grid h-full grid-cols-[1fr_1.1fr]">
+              <div className="flex flex-col justify-end p-5 sm:p-6">
+                <p className="label-mono text-muted-foreground">02 · Arena</p>
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight">{wide.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{wide.body}</p>
+              </div>
+              {wide.image && <ParallaxImage src={wide.image} alt="" sizes="(min-width: 1024px) 25vw, 50vw" className="h-full min-h-44" />}
+            </div>
+          </BentoTile>
+          {small.map((w, i) => (
+            <BentoTile key={w.title} tone={i === 0 ? "ink" : "accent"}>
+              <p className="label-mono opacity-70">0{i + 3} · Arena</p>
+              <h3 className="mt-auto text-xl leading-tight font-semibold tracking-tight">{w.title}</h3>
+              <p className="mt-1 text-sm opacity-80">{w.body}</p>
+            </BentoTile>
+          ))}
+        </BentoGrid>
       </Section>
 
       <Section id="assessment">
-        <SectionHeader title="How each student is assessed" lead={c.assessment.body} />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {c.assessment.dimensions.map((dimension) => (
-            <li key={dimension} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
-              <Check className="mt-0.5 size-5 shrink-0 text-college" aria-hidden />
-              <span className="font-medium">{dimension}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <Radar dimensions={c.assessment.shortLabels} scores={c.assessment.sampleScores} note={c.assessment.sampleNote} />
+          <div>
+            <SectionHeader index={3} kicker="Assessment" title="Every student, seen" lead={c.assessment.body} />
+            <ol className="mt-8 grid gap-x-6 sm:grid-cols-2">
+              {c.assessment.dimensions.map((d, i) => (
+                <li key={d} className="flex items-baseline gap-3 border-b border-foreground/15 py-2.5">
+                  <span className="font-mono text-xs font-semibold text-violet">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-medium">{d}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </Section>
 
       <Section id="market-challenge" className="bg-college-deep text-background">
@@ -128,13 +182,15 @@ export default function CollegesPage() {
             />
           </div>
           <div>
-            <p className="text-sm font-semibold text-background/80">The flagship field simulation</p>
-            <h2 className="mt-2 text-3xl font-bold text-balance sm:text-4xl">{c.marketChallenge.title}</h2>
-            <p className="mt-3 text-background/80">{c.marketChallenge.body}</p>
-            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+            <p className="label-mono flex items-center gap-2 text-background/75">
+              <span className="rounded-md bg-background px-2 py-1 text-foreground">04</span>The flagship field simulation
+            </p>
+            <h2 className="mt-4 text-4xl leading-[0.98] text-balance sm:text-5xl">{c.marketChallenge.title}</h2>
+            <p className="mt-3 text-lg text-background/80">{c.marketChallenge.body}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
               {c.marketChallenge.skills.map((skill) => (
-                <li key={skill} className="flex items-start gap-2 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-background/80" aria-hidden /> {skill}
+                <li key={skill} className="label-mono rounded-full bg-background/10 px-3 py-2 ring-1 ring-background/20">
+                  {skill}
                 </li>
               ))}
             </ul>
@@ -145,77 +201,62 @@ export default function CollegesPage() {
       <Section id="evenings">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <SectionHeader title="Evenings, Delhi and the finale" lead="Guided sightseeing across heritage, government and business landmarks, planned around your cohort's subject and days." />
-            <ul className="mt-6 grid gap-4">
-              {c.evenings.map((item) => (
-                <li key={item.title}>
-                  <h3 className="font-semibold">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative aspect-[880/657] overflow-hidden rounded-3xl">
-            <Image
-              src="/images/immersion/evening.jpg"
-              alt="Students at a live music evening and awards celebration"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+            <SectionHeader
+              index={5}
+              kicker="Delhi"
+              title="Evenings, Delhi and the finale"
+              lead="Guided sightseeing across heritage, government and business landmarks, planned around your cohort's subject and days."
             />
-          </div>
-        </div>
-      </Section>
-
-      <Section id="schedule" className="bg-secondary/60">
-        <SectionHeader title="Pick the length that fits" lead="Start with the 2-day core, or extend up to 7 days." />
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {c.schedule.map((option) => (
-            <li key={option.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-              <p className="font-heading text-3xl font-bold text-college">{option.days}</p>
-              <h3 className="mt-1 font-semibold">{option.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{option.body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="estimate">
-        <SectionHeader title="Estimate your cohort's cost" lead="All inclusive, from ₹3,000 per student per day." />
-        <div className="mt-8">
-          <CostEstimator rate={c.ratePerStudentPerDay} dayOptions={c.dayOptions} minCohort={c.minCohort} />
-        </div>
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
-          <div>
-            <h3 className="text-xl font-semibold">What is included</h3>
-            <ul className="mt-4 grid gap-2">
-              {c.included.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <Check className="mt-0.5 size-5 shrink-0 text-success" aria-hidden /> {item}
+            <ol className="mt-8 border-t border-foreground/15">
+              {c.evenings.map((item, i) => (
+                <li key={item.title} className="flex gap-4 border-b border-foreground/15 py-4">
+                  <span className="font-mono text-xs font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span className="block font-semibold">{item.title}</span>
+                    <span className="block text-sm text-muted-foreground">{item.body}</span>
+                  </span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
-          <div>
-            <h3 className="text-xl font-semibold">What students take home</h3>
-            <ul className="mt-4 grid gap-2">
-              {c.outcomes.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <Check className="mt-0.5 size-5 shrink-0 text-college" aria-hidden /> {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ParallaxImage
+            src="/images/immersion/evening.jpg"
+            alt="Students at a live music evening and awards celebration"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="aspect-[880/657] rounded-3xl"
+          />
         </div>
       </Section>
 
-      <Section id="after" className="bg-secondary/60">
-        <SectionHeader title="After the immersion" lead={c.pathwaysNote} />
-        <ul className="mt-8 grid gap-4 md:grid-cols-2">
-          {c.pathways.map((item) => (
-            <li key={item.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-              <h3 className="text-lg font-semibold">{item.title}</h3>
-              <p className="mt-1 text-muted-foreground">{item.body}</p>
+      <Section id="estimate" className="relative isolate">
+        <GlowBackdrop className="opacity-60" />
+        <SectionHeader
+          index={6}
+          kicker="Plan and cost"
+          title="Plan your cohort"
+          lead="Pick the length, set the number of students and see the price. Start with the 2-day core or extend to 7 days."
+        />
+        <div className="mt-10">
+          <CohortPlanner rate={c.ratePerStudentPerDay} options={c.schedule} minCohort={c.minCohort} />
+        </div>
+      </Section>
+
+      <Section id="included">
+        <SectionHeader index={7} kicker="Included" title="Everything in one price" />
+        <div className="mt-10 grid gap-12 md:grid-cols-2">
+          <SpecList title="What is included" items={c.included} tone="primary" />
+          <SpecList title="What students take home" items={c.outcomes} tone="violet" />
+        </div>
+      </Section>
+
+      <Section id="after">
+        <SectionHeader index={8} kicker="After" title="After the immersion" lead={c.pathwaysNote} />
+        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          {c.pathways.map((item, i) => (
+            <li key={item.title} className={cn("rounded-3xl p-7", i === 0 ? "bg-violet text-violet-foreground" : "bg-card ring-1 ring-border")}>
+              <Check className="size-6" aria-hidden />
+              <h3 className="mt-6 text-2xl font-semibold tracking-tight">{item.title}</h3>
+              <p className={cn("mt-1", i === 0 ? "opacity-85" : "text-muted-foreground")}>{item.body}</p>
             </li>
           ))}
         </ul>
@@ -224,6 +265,8 @@ export default function CollegesPage() {
       <Section id="proposal">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeader
+            index={9}
+            kicker="Proposal"
             title="Request a tailored proposal"
             lead="Share your cohort details and we will send a custom itinerary and quote on WhatsApp."
           />
@@ -243,6 +286,8 @@ export default function CollegesPage() {
           />
         </div>
       </Section>
+
+      <SectionRail sections={SECTIONS} />
     </>
   );
 }

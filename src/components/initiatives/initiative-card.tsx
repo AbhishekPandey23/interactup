@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SmartLink } from "@/components/site/smart-link";
@@ -31,7 +32,9 @@ export function InitiativeCard({ item }: { item: Initiative }) {
       </div>
       <h3 className="mt-4 text-lg font-semibold">
         <Link href={`/initiatives/${item.id}`} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring">
-          {item.name}
+          <ViewTransition name={`initiative-${item.id}`} share="morph" default="none">
+            <span className="inline-block">{item.name}</span>
+          </ViewTransition>
         </Link>
       </h3>
       <p className="mt-1 flex-1 text-sm text-muted-foreground">{item.summary}</p>

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { isActive, primaryNav } from "./nav-links";
 
 const linkClass =
-  "rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
+  "rounded-full px-3 py-2 text-sm font-medium text-background/75 transition-colors hover:bg-background/10 hover:text-background";
 
 /** Header links without the active state, used while the pathname is unknown during prerendering. */
 export function DesktopNavFallback() {
@@ -32,7 +32,7 @@ export function DesktopNav() {
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            className={cn(linkClass, active && "bg-accent text-accent-foreground hover:bg-accent")}
+            className={cn(linkClass, active && "bg-background/15 text-background")}
           >
             {link.label}
           </Link>

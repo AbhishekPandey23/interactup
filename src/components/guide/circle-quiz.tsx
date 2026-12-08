@@ -33,10 +33,12 @@ export function CircleQuiz({ quiz, initiatives }: { quiz: QuizContent; initiativ
     const note = answers.commitment ? quiz.commitmentNotes[answers.commitment] : null;
     return (
       <div>
-        <h2 ref={headingRef} tabIndex={-1} className="rounded-md text-2xl font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-3xl">
-          Your circles
+        <p className="label-mono text-muted-foreground">The end → your start</p>
+        <h2 ref={headingRef} tabIndex={-1} className="mt-2 rounded-md text-4xl leading-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-6xl">
+          Your{" "}
+          <span className="inline-block rounded-full bg-violet px-[0.2em] pb-[0.05em] text-violet-foreground">circles</span>.
         </h2>
-        {note && <p className="mt-2 max-w-2xl text-muted-foreground">{note}</p>}
+        {note && <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{note}</p>}
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {matches.map((item) => (
             <li key={item.id}>
@@ -63,16 +65,35 @@ export function CircleQuiz({ quiz, initiatives }: { quiz: QuizContent; initiativ
   const value = answers[question.id] ?? "";
 
   return (
-    <div className="max-w-2xl">
-      <div className="flex items-center gap-3" aria-hidden>
+    <div className="max-w-3xl">
+      {/* Step rail, like the chapters on the home page */}
+      <ol className="flex items-center" aria-hidden>
         {quiz.questions.map((q, index) => (
-          <span key={q.id} className={cn("h-1.5 flex-1 rounded-full", index <= step ? "bg-primary" : "bg-muted")} />
+          <li key={q.id} className="flex items-center">
+            <span
+              className={cn(
+                "grid h-8 min-w-9 place-items-center rounded-md border font-mono text-xs font-semibold transition-colors",
+                index === step
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : index < step
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border text-muted-foreground"
+              )}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            {index < total - 1 && <span className={cn("h-px w-8", index < step ? "bg-foreground" : "bg-border")} />}
+          </li>
         ))}
-      </div>
-      <p className="mt-4 text-sm text-muted-foreground">
+        <li className="label-mono ml-4 text-muted-foreground">
+          {step < total - 1 ? "Up next → " : "Last one → "}
+          <span className="text-foreground">{step < total - 1 ? `Question ${step + 2}` : "Your circles"}</span>
+        </li>
+      </ol>
+      <p className="label-mono mt-8 text-muted-foreground">
         Question {step + 1} of {total}
       </p>
-      <h2 ref={headingRef} tabIndex={-1} id={`q-${question.id}`} className="mt-1 rounded-md text-2xl font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-3xl">
+      <h2 ref={headingRef} tabIndex={-1} id={`q-${question.id}`} className="mt-2 rounded-md text-4xl leading-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-5xl">
         {question.question}
       </h2>
       <RadioGroup

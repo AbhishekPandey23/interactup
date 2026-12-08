@@ -215,15 +215,36 @@ export function SpeakerBooth({ content, communityUrl }: { content: SpeakContent;
         </p>
 
         <div className="mt-6 flex items-center gap-4">
-          <div
-            className={cn(
-              "grid size-20 shrink-0 place-items-center rounded-full font-heading text-3xl font-bold tabular-nums",
-              phase === "recording" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
-            )}
-            role="timer"
-            aria-label={`${remaining} seconds left`}
-          >
-            {remaining}
+          {/* The timer as a small dial: ticks for each second, a coral arc that empties as time runs out */}
+          <div className="relative grid size-24 shrink-0 place-items-center" role="timer" aria-label={`${remaining} seconds left`}>
+            <svg viewBox="0 0 100 100" aria-hidden className="absolute inset-0 size-full -rotate-90">
+              {Array.from({ length: content.seconds }, (_, i) => {
+                const a = (i / content.seconds) * Math.PI * 2;
+                return (
+                  <line
+                    key={i}
+                    x1={50 + Math.cos(a) * 47}
+                    y1={50 + Math.sin(a) * 47}
+                    x2={50 + Math.cos(a) * (i % 5 === 0 ? 41 : 44)}
+                    y2={50 + Math.sin(a) * (i % 5 === 0 ? 41 : 44)}
+                    className={i < content.seconds - remaining ? "stroke-border" : "stroke-foreground/50"}
+                    strokeWidth={i % 5 === 0 ? 2 : 1}
+                  />
+                );
+              })}
+              <circle
+                cx={50}
+                cy={50}
+                r={36}
+                fill="none"
+                className="stroke-primary transition-[stroke-dashoffset] duration-300 ease-linear"
+                strokeWidth={6}
+                strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 36}
+                strokeDashoffset={2 * Math.PI * 36 * (1 - remaining / content.seconds)}
+              />
+            </svg>
+            <span className={cn("font-heading text-3xl font-semibold tabular-nums", phase === "recording" && "text-primary")}>{remaining}</span>
           </div>
           <canvas ref={canvasRef} width={600} height={80} className="h-20 w-full min-w-0 text-primary" aria-hidden />
         </div>

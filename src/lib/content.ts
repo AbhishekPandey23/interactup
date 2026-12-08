@@ -9,6 +9,7 @@ import gallery from "@/content/gallery.json";
 import partners from "@/content/partners.json";
 import tools from "@/content/tools.json";
 import home from "@/content/home.json";
+import pages from "@/content/pages.json";
 import type {
   Announcement,
   BrandsContent,
@@ -21,6 +22,7 @@ import type {
   ImpactContent,
   Initiative,
   InitiativeCategory,
+  PageStories,
   QuizContent,
   Role,
   SiteContent,
@@ -44,6 +46,7 @@ export const speakContent = tools.speak as SpeakContent;
 export const growContent = tools.grow as GrowContent;
 export const quizContent = tools.quiz as QuizContent;
 export const homeContent = home as HomeContent;
+export const pageStories = pages as PageStories;
 
 export const categoryLabel: Record<InitiativeCategory, string> = {
   speaking: "Public speaking",

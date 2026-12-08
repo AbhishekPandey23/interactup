@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import type { MotionValue } from "motion/react";
 import * as THREE from "three";
@@ -25,6 +25,25 @@ const DOTS: { token: string; position: [number, number, number]; size: number }[
   { token: "--path-student", position: [2.1, -1.8, -1.4], size: 0.1 },
   { token: "--path-college", position: [-0.2, 0.05, -1.6], size: 0.13 },
 ];
+
+// "sides" layout: the bubbles sit like stickers on both sides of a centred headline.
+// Positions are fractions of the visible width and height, so they follow the window size.
+const SIDES: Record<RoleId, { at: [number, number, number]; scale: number }> = {
+  student: { at: [-0.37, 0.22, 0.3], scale: 0.42 },
+  founder: { at: [-0.43, -0.05, -0.4], scale: 0.3 },
+  college: { at: [0.4, 0.2, -0.3], scale: 0.38 },
+  brand: { at: [0.34, -0.17, 0.3], scale: 0.34 },
+};
+const SIDE_DOTS: [number, number][] = [
+  [-0.3, 0.37],
+  [0.31, 0.39],
+  [-0.46, -0.02],
+  [0.47, 0.01],
+  [-0.38, -0.38],
+  [0.39, -0.36],
+];
+
+export type SceneLayout = "cluster" | "sides";
 
 /** Reads a CSS colour token (oklch) and converts it to an sRGB THREE.Color through a 1x1 canvas. */
 function tokenColor(token: string) {
@@ -100,12 +119,17 @@ function Bubble({
   const group = useRef<THREE.Group>(null);
   const base = useMemo(() => new THREE.Vector3(...position), [position]);
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     const g = group.current;
     if (!g) return;
-    // Bubbles drift apart as the visitor scrolls past the hero.
-    const target = base.clone().multiplyScalar(1 + (spread.current ?? 0) * 0.55);
+    const p = spread.current ?? 0;
+    // Bubbles drift apart and turn away from each other as the visitor scrolls past the hero.
+    const target = base.clone().multiplyScalar(1 + p * 0.55);
     g.position.lerp(target, 1 - Math.exp(-delta * 6));
+    const side = Math.sign(base.x) || 1;
+    // Each bubble also turns slightly towards the pointer on its own, so the cluster feels alive.
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, side * p * 0.9 + state.pointer.x * 0.25, 5, delta);
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, -state.pointer.y * 0.15 - p * 0.3, 5, delta);
     const goal = scale * (hovered ? 1.12 : selected ? 1.05 : 1);
     const next = THREE.MathUtils.damp(g.scale.y, goal, 8, delta);
     g.scale.set(mirror ? -next : next, next, next);
@@ -113,9 +137,8 @@ function Bubble({
 
   function click(event: ThreeEvent<MouseEvent>) {
     event.stopPropagation();
+    // Picks the path; the hero's outputs, line and main button switch to it.
     setRole(id);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("paths")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 
   return (
@@ -142,8 +165,19 @@ function Bubble({
   );
 }
 
-function Scene({ progress, reducedMotion, small }: { progress: MotionValue<number>; reducedMotion: boolean; small: boolean }) {
+function Scene({
+  progress,
+  reducedMotion,
+  small,
+  layout,
+}: {
+  progress: MotionValue<number>;
+  reducedMotion: boolean;
+  small: boolean;
+  layout: SceneLayout;
+}) {
   const geometry = useBubbleGeometry();
+  const viewport = useThree((state) => state.viewport);
   const colors = useMemo(() => Object.fromEntries(BUBBLES.map((b) => [b.id, tokenColor(b.token)])), []);
   const dotColors = useMemo(() => DOTS.map((d) => tokenColor(d.token)), []);
   const [hovered, setHovered] = useState<RoleId | null>(null);
@@ -185,6 +219,12 @@ function Scene({ progress, reducedMotion, small }: { progress: MotionValue<numbe
           <Float key={b.id} enabled={!reducedMotion} speed={1.4} rotationIntensity={0.5} floatIntensity={0.9} floatingRange={[-0.08, 0.08]}>
             <Bubble
               {...b}
+              position={
+                layout === "sides"
+                  ? [SIDES[b.id].at[0] * viewport.width, SIDES[b.id].at[1] * viewport.height, SIDES[b.id].at[2]]
+                  : b.position
+              }
+              scale={layout === "sides" ? SIDES[b.id].scale : b.scale}
               color={colors[b.id]}
               geometry={geometry}
               selected={selected === b.id}
@@ -196,8 +236,12 @@ function Scene({ progress, reducedMotion, small }: { progress: MotionValue<numbe
         ))}
         {DOTS.map((d, i) => (
           <Float key={i} enabled={!reducedMotion} speed={1.8} floatIntensity={1.4}>
-            <mesh position={d.position}>
-              <sphereGeometry args={[d.size, 24, 24]} />
+            <mesh
+              position={
+                layout === "sides" ? [SIDE_DOTS[i][0] * viewport.width, SIDE_DOTS[i][1] * viewport.height, d.position[2]] : d.position
+              }
+            >
+              <sphereGeometry args={[layout === "sides" ? d.size * 0.55 : d.size, 24, 24]} />
               <meshPhysicalMaterial color={dotColors[i]} roughness={0.25} clearcoat={1} />
             </mesh>
           </Float>
@@ -212,9 +256,11 @@ export default function HeroScene({
   active,
   reducedMotion,
   small,
+  layout = "cluster",
   onReady,
 }: {
   progress: MotionValue<number>;
+  layout?: SceneLayout;
   /** False while the hero is off screen: rendering stops. */
   active: boolean;
   reducedMotion: boolean;
@@ -224,15 +270,15 @@ export default function HeroScene({
   return (
     <Canvas
       flat
-      // Phones draw at 1x. Desktop allows up to 1.5x: the canvas covers half the hero, not the full screen.
-      dpr={small ? 1 : [1, 1.5]}
+      // Phones draw at 1x; larger screens up to 1.25x. The scene is a few objects, so this stays light.
+      dpr={small ? 1 : [1, 1.25]}
       camera={{ position: [0, 0, 8.2], fov: 35 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       frameloop={active ? (reducedMotion ? "demand" : "always") : "never"}
       onCreated={() => onReady()}
       aria-hidden
     >
-      <Scene progress={progress} reducedMotion={reducedMotion} small={small} />
+      <Scene progress={progress} reducedMotion={reducedMotion} small={small} layout={layout} />
     </Canvas>
   );
 }

@@ -42,6 +42,31 @@ export const navGroups: { title: string; links: NavLink[] }[] = [
   },
 ];
 
+/** Every page in site order, for the "(04/15)" place marker at the top of inner pages. */
+const PAGE_ORDER = [
+  "/about",
+  "/initiatives",
+  "/events",
+  "/guide",
+  "/speak",
+  "/grow",
+  "/impact",
+  "/colleges",
+  "/brands",
+  "/founders",
+  "/volunteer",
+  "/join",
+  "/contact",
+  "/privacy",
+];
+
+export function pageNumber(path: string) {
+  const index = PAGE_ORDER.findIndex((p) => path === p || path.startsWith(`${p}/`));
+  if (index < 0) return null;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return { number: pad(index + 1), label: `${pad(index + 1)}/${pad(PAGE_ORDER.length)}` };
+}
+
 export function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }

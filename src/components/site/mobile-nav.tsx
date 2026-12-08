@@ -41,6 +41,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
+        className="text-background hover:bg-background/10 hover:text-background"
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
       </Button>

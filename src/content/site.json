@@ -3,17 +3,43 @@
   "tagline": "You don't have to be great to start, but you have to start to be great.",
   "description": "A national youth community where students beat stage fear, build real friendships and lead initiatives. 100% free to join.",
   "hero": {
-    "headline": ["Find your voice.", "Find your people."],
-    "lead": "Beat stage fear, make real friends and lead something you care about. Free for every student in India.",
-    "proof": ["5,000+ members", "14+ initiatives", "100% free to join"],
+    "caption": "InteractUp · India's youth community for speaking and leadership",
+    "headline": {
+      "lead": "Find your",
+      "pill": "voice",
+      "line2": "Find your people."
+    },
+    "lead": "Speak without fear, make real friends and lead something you care about. Free for every student.",
+    "proof": [
+      "5,000+ members",
+      "14+ initiatives",
+      "100% free to join"
+    ],
+    "badge": "5,000+ members · 100% free · ",
     "sceneHint": "Tap a bubble to pick your path"
   },
   "mission": "InteractUp started with one goal: help college students, young MBAs and early professionals find their voice. We replace stage anxiety with practice, and transactional networking with a peer-led community that actually has your back.",
   "stats": [
-    { "value": 5000, "suffix": "+", "label": "Members active online" },
-    { "value": 14, "suffix": "+", "label": "Active initiatives" },
-    { "value": 45, "suffix": "+", "label": "Campus chapters" },
-    { "value": 120, "suffix": "+", "label": "National speaking showcases" }
+    {
+      "value": 5000,
+      "suffix": "+",
+      "label": "Members active online"
+    },
+    {
+      "value": 14,
+      "suffix": "+",
+      "label": "Active initiatives"
+    },
+    {
+      "value": 45,
+      "suffix": "+",
+      "label": "Campus chapters"
+    },
+    {
+      "value": 120,
+      "suffix": "+",
+      "label": "National speaking showcases"
+    }
   ],
   "contact": {
     "phoneDisplay": "+91 83838 48516",
@@ -25,5 +51,13 @@
     "whatsappSpeakingGroup": "https://chat.whatsapp.com/DP8whg5bU2RAB50nalQCEU",
     "whatsappContact": "https://wa.me/918383848516",
     "pitchDeckForm": "https://forms.gle/HYiU5XBBmQqhFTzx6"
+  },
+  "footer": {
+    "caption": "The end → your start",
+    "closing": [
+      "Every voice",
+      "starts somewhere."
+    ],
+    "sub": "Free to join. Most members start in the WhatsApp community."
   }
 }

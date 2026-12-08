@@ -1,0 +1,88 @@
+{
+  "about": {
+    "statement": "You don't have to be great to start, but you have to start to be great. Every member began nervous. Every one of them started anyway.",
+    "highlight": [
+      "start",
+      "great",
+      "started"
+    ]
+  },
+  "impact": {
+    "statement": "Behind every number here is a student who once froze when a professor said their name, and now holds the mic.",
+    "highlight": [
+      "froze",
+      "mic"
+    ]
+  },
+  "volunteer": {
+    "statement": "Thousands of students find their voice at InteractUp because a few hundred volunteers decided to run it.",
+    "highlight": [
+      "voice",
+      "volunteers",
+      "run"
+    ]
+  },
+  "brands": {
+    "statement": "Meet students while they are practising to lead, not after someone else has already hired them.",
+    "highlight": [
+      "practising",
+      "lead"
+    ]
+  },
+  "founders": {
+    "statement": "Ideas die in private. Test yours in public, every week, with people who want it to work.",
+    "highlight": [
+      "public",
+      "week",
+      "work"
+    ]
+  },
+  "extras": {
+    "aboutHow": [
+      {
+        "title": "Free for students",
+        "body": "Almost every initiative costs nothing. The few paid ones say so upfront."
+      },
+      {
+        "title": "Run by peers",
+        "body": "Members and the National Core Committee run the circles, showcases and chapters."
+      },
+      {
+        "title": "Small groups",
+        "body": "Batches of 4, learning circles of 6 to 7, wellness circles of 10 to 12."
+      },
+      {
+        "title": "Online and offline",
+        "body": "Weekly sessions online, city meetups and campus chapters across India."
+      }
+    ],
+    "speakSteps": [
+      {
+        "title": "Get a topic",
+        "body": "A surprise prompt. Swap it if it really does not work for you."
+      },
+      {
+        "title": "Speak for 30 seconds",
+        "body": "Your browser listens and the dial counts down. No notes, no retakes."
+      },
+      {
+        "title": "See your scorecard",
+        "body": "Fluency, topic match, pace and filler words, then try again."
+      }
+    ],
+    "eventFormats": [
+      "Just A Minute (JAM)",
+      "Turncoat debate",
+      "Mock press conference",
+      "Battle of Nations",
+      "The Orator's Arena",
+      "Impromptu debates",
+      "Casing challenge",
+      "Extempore",
+      "Leader talks",
+      "CV review and mock interviews",
+      "City meetups",
+      "Wellness mixers"
+    ]
+  }
+}

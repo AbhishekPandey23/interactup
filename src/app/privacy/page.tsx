@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/page-intro";
+import { FactStrip, SpecList } from "@/components/site/story";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -32,15 +33,20 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageIntro title="Privacy" lead="Plain words about what this site collects. Short version: very little." />
-      <div className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
-        {sections.map((section) => (
-          <section key={section.title} className="mt-8">
-            <h2 className="text-xl font-bold">{section.title}</h2>
-            <p className="mt-2 text-pretty text-muted-foreground">{section.body}</p>
-          </section>
-        ))}
-        <p className="mt-10 text-sm text-muted-foreground">Last updated December 2026.</p>
+      <PageIntro path="/privacy" caption="Privacy" title="Privacy, in plain words." pill="plain words" lead="Plain words about what this site collects. Short version: very little." />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <FactStrip
+          facts={[
+            { value: "0", label: "Ads or trackers" },
+            { value: "0", label: "Audio recordings kept" },
+            { value: "1", label: "Database, only for replies" },
+            { value: "Any time", label: "Ask us to delete your data" },
+          ]}
+        />
+      </div>
+      <div className="mx-auto max-w-3xl px-4 pt-14 pb-20 sm:px-6">
+        <SpecList items={sections} />
+        <p className="label-mono mt-10 text-muted-foreground">Last updated December 2026</p>
       </div>
     </>
   );

@@ -18,10 +18,14 @@ Avoid the dark stage/spotlight/theatre look; several competing entries already u
 
 ## Stack
 - Next.js 16 (App Router, Turbopack, Cache Components on) + TypeScript. Read node_modules/next/dist/docs before using unfamiliar APIs.
-- Tailwind CSS v4, shadcn/ui (base-nova style, built on @base-ui/react: use `render` props, not Radix `asChild`)
-- motion (`motion/react`) for animation, lucide-react icons. No GSAP: motion covers scroll-linked effects.
+- Tailwind CSS v4 with our own design tokens in `globals.css`. No UI kit (shadcn was removed): `src/components/ui/` holds our own Button/`buttonVariants`, Badge, Input, Textarea, Label, RadioGroup (native radios) and Dialog (native `<dialog>`). `cn()` in `src/lib/utils.ts` is clsx + tailwind-merge.
+- Animation split: GSAP (`src/lib/gsap.ts` registers ScrollTrigger, SplitText, CustomEase, `useGSAP`) for scroll-triggered entrances (bento batch reveal, `SplitReveal` headings and leads, the scrubbed `ScrollStatement`) and the cursor tilt on glass tiles. Use the brand eases `iu.out`, `iu.pop`, `iu.inOut` (defined in gsap.ts), not built-in ones. `SectionHeader` animates by default; motion (`motion/react`) for the hero scroll link, parallax, count-ups and the role panel. Both only hide what is still below the fold. lucide-react icons.
+- Page transitions: React `<ViewTransition>` in `app/template.tsx` (fade and rise; header anchored as `site-header`); initiative names morph from card to detail page. CSS in globals.css.
+- Inner pages share the home page's language: `PageIntro` (pass `path` for the "(04/14)" marker and quarter dial, `caption`, and `pill` for the violet word), `SectionHeader` with `index` + `kicker` for numbered sections, `NumberTag` for numbered steps, and the closing footer line in `site.json` (`footer`). Page order for the markers lives in `PAGE_ORDER` in `nav-links.ts`.
+- Inner-page storytelling kit in `src/components/site/`: `story.tsx` (`SplitIntro`, `PhotoStack`, `FactStrip`, `SpecList`, `StepTrack`), `section-rail.tsx` (fixed chapter rail for long pages; pass section ids), `marquee.tsx`. Page-specific scroll statements and short lists live in `src/content/pages.json`. Colleges-only pieces (cycle ring, radar, cohort planner) are in `src/components/colleges/`.
+- Bento tiles (`src/components/home/bento.tsx`) are glass by default; used on home, /impact and /about. Wrap a bento section in `relative isolate` with `<GlowBackdrop />` so the glass has colour behind it.
 - three + @react-three/fiber + @react-three/drei for the home hero only (`hero-scene.tsx`): loaded with `next/dynamic` after idle, skipped on no-WebGL / Save-Data / low-memory devices (CSS poster instead), paused off screen, 1x DPR on phones, still under reduced motion. Colours come from the `--path-*` tokens.
-- Home is hero + role picker + two bento grids (`bento.tsx`, `story-bento.tsx`, `partner-band.tsx`); copy in `src/content/home.json`. `Reveal`, `ParallaxImage`, `CountUp` in `src/components/motion/` keep server HTML visible (no hidden-until-JS content).
+- Home tells the story in order: hero (centred headline with a violet pill word, path switch, 3D bubble stickers on the sides, rotating badge, dial with the 5 journey steps that turns on scroll: `hero.tsx`, `hero-controls.tsx`, `hero-dial.tsx`, `dial.tsx`), scroll-lit statement, pinned member journey with a turning dial and numbered tags (`journey.tsx`, stacks on phones and with reduced motion), bento, partners. Copy in `src/content/home.json` and `site.json` (hero). `Reveal`, `ParallaxImage`, `CountUp` in `src/components/motion/` keep server HTML visible (no hidden-until-JS content).
 - Supabase (project omshnvxhetxjxoicpryx): `inquiries` table, insert-only for the publishable key; schema in `supabase/migrations/`. Server action `src/lib/inquiries.ts`; env vars in `.env.example`.
 - GitHub: https://github.com/AbhishekPandey23/interactup (push `main`)
 - Planned: Gemini API (free tier) for the AI Guide, Vercel hosting
@@ -40,7 +44,7 @@ Avoid the dark stage/spotlight/theatre look; several competing entries already u
 
 ## Conventions
 - Mobile-first: most students open the site on a phone. Check every page at 375px wide.
-- Brand: warm coral primary (`--primary`), off-white background, Bricolage Grotesque headings, Geist body.
+- Look: NiceCrate-inspired (the owner's chosen reference, https://nicecrate.com/). Light grey dot-grid background, coral primary + violet second accent, tight Inter Tight headlines (-0.045em on h1/h2), Geist body, Geist Mono upper-case captions (`label-mono`), dark tab header, a measuring dial with numbered coral tags as the signature element. Avoid dark full-page themes.
 - Role accents are theme tokens in globals.css: student `primary`, `college*` (indigo), `brand*` (emerald), `founder*` (amber), plus `success*`. Don't use raw Tailwind palette classes.
 - Keep pages static where possible (Cache Components): avoid `searchParams`/`cookies` in server components unless wrapped in `<Suspense>`.
 - Run `npm run lint` and `npm run build` before every commit.

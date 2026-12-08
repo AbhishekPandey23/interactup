@@ -1,42 +1,36 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { siteContent } from "@/lib/content";
-import { cn } from "@/lib/utils";
+import { homeContent, roleList, siteContent } from "@/lib/content";
+import { HeroControls } from "./hero-controls";
+import { HeroDial } from "./hero-dial";
 import { HeroVisual } from "./hero-visual";
+import { RotatingBadge } from "./rotating-badge";
 
+/**
+ * A centred headline on the drafting-table background, 3D speech-bubble stickers on both sides,
+ * and a big dial rising from the bottom with the five journey steps. Scrolling turns the dial.
+ */
 export function Hero() {
   const { hero } = siteContent;
+  const steps = homeContent.journey.chapters.map((c) => c.short);
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-4 px-4 pt-10 pb-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pt-14 lg:pb-16">
-        <div className="relative z-10">
-          <h1 className="text-5xl leading-[0.98] font-bold text-balance sm:text-7xl lg:text-[4.25rem]">
-            {hero.headline[0]}
-            <span className="block text-primary">{hero.headline[1]}</span>
-          </h1>
-          <p className="mt-5 max-w-md text-lg text-pretty text-muted-foreground">{hero.lead}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="#paths" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-6 text-base")}>
-              Choose your path <ArrowRight data-icon="inline-end" aria-hidden />
-            </Link>
-            <Link
-              href="/guide"
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-full px-6 text-base")}
-            >
-              Find your circle
-            </Link>
-          </div>
-          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground">
-            {hero.proof.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span aria-hidden className="size-1.5 rounded-full bg-primary" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <HeroVisual hint={hero.sceneHint} className="mx-auto aspect-square w-full max-w-[22rem] sm:max-w-md lg:max-w-none" />
+      <HeroVisual layout="sides" media="(min-width: 1024px)" className="absolute inset-0 hidden lg:block" />
+
+      <div className="pointer-events-none relative z-10 mx-auto max-w-4xl px-4 pt-12 text-center sm:px-6 lg:pt-20">
+        <p className="label-mono text-muted-foreground">{hero.caption}</p>
+        <h1 className="mt-5 text-[3.25rem] leading-[0.95] text-balance sm:text-7xl lg:text-[6.5rem] lg:leading-[0.92]">
+          {hero.headline.lead}{" "}
+          <span className="inline-block rounded-full bg-violet px-[0.22em] pb-[0.06em] text-violet-foreground">{hero.headline.pill}</span>.
+          <span className="block text-primary">{hero.headline.line2}</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-xl text-lg text-pretty text-muted-foreground">{hero.lead}</p>
+        <HeroControls roles={roleList} label={homeContent.heroSwitch.label} scrollLabel="Scroll" scrollHref="#journey" />
+      </div>
+
+      <HeroVisual layout="cluster" media="(max-width: 1023.98px)" hint={hero.sceneHint} className="mx-auto mt-6 aspect-[4/3] w-full max-w-md lg:hidden" />
+
+      <div className="relative mt-4 lg:-mt-20">
+        <RotatingBadge text={hero.badge.repeat(2)} className="absolute top-[18%] left-[14%] z-10 hidden md:grid" />
+        <HeroDial labels={steps} />
       </div>
     </section>
   );

@@ -1,4 +1,72 @@
 {
+  "heroSwitch": {
+    "label": "I'm a"
+  },
+  "journey": {
+    "title": "A member's journey",
+    "lead": "Five steps from your first hello to leading a chapter.",
+    "chapters": [
+      {
+        "id": "join",
+        "short": "Join",
+        "title": "Say hi.",
+        "body": "Join the free WhatsApp community. Debates, news and every new opportunity land here first.",
+        "cta": {
+          "label": "Join free",
+          "href": "/join"
+        }
+      },
+      {
+        "id": "speak",
+        "short": "Speak",
+        "title": "Speak for 30 seconds.",
+        "body": "Practise anywhere with the speaker booth, then in coaching batches of just 4 people.",
+        "cta": {
+          "label": "Try the booth",
+          "href": "/speak"
+        }
+      },
+      {
+        "id": "circle",
+        "short": "Connect",
+        "title": "Find your people.",
+        "body": "Wellness circles of 10 to 12 peers who have your back, online and in your city.",
+        "cta": {
+          "label": "Find your circle",
+          "href": "/guide"
+        }
+      },
+      {
+        "id": "win",
+        "short": "Win",
+        "title": "Win on stage.",
+        "body": "Weekend showcases and debates. Every win moves you up the certificate ladder.",
+        "cta": {
+          "label": "See events",
+          "href": "/events"
+        }
+      },
+      {
+        "id": "lead",
+        "short": "Lead",
+        "title": "Lead it.",
+        "body": "Join the National Core Committee with an offer letter, a certificate and a recommendation.",
+        "cta": {
+          "label": "Volunteer",
+          "href": "/volunteer"
+        }
+      }
+    ]
+  },
+  "statement": {
+    "text": "Most students never get a real chance to speak up. At InteractUp you get one every single week, in a room full of people who cheer for you.",
+    "highlight": [
+      "speak",
+      "every",
+      "week",
+      "cheer"
+    ]
+  },
   "story": {
     "title": "Inside InteractUp",
     "lead": "Speak, connect, compete and grow. Pick a tile to start.",
@@ -7,27 +75,78 @@
       "body": "A surprise topic, a timer and an honest scorecard.",
       "topic": "Defend your favourite street food as the best in India",
       "sample": [
-        { "label": "Fluency", "value": "86" },
-        { "label": "Pace", "value": "142 wpm" },
-        { "label": "Fillers", "value": "2" }
+        {
+          "label": "Fluency",
+          "value": "86"
+        },
+        {
+          "label": "Pace",
+          "value": "142 wpm"
+        },
+        {
+          "label": "Fillers",
+          "value": "2"
+        }
       ],
       "sampleNote": "Example scorecard"
     },
-    "members": { "body": "members practising together" },
-    "batch": { "title": "4 people per batch", "body": "Fluency sessions with Mrs. Shweta Shukla" },
-    "talks": { "title": "Leaders who came to talk", "body": "Bain, Paytm, Volvo India and more" },
-    "streak": { "title": "Wins become certificates", "body": "A loss never takes your rank" },
-    "quiz": { "title": "3 questions, your circles", "options": ["Speaking", "Friends", "Startups"] },
-    "circle": { "title": "Strangers become family", "body": "Wellness circles of 10 to 12 peers who have your back." },
-    "events": { "title": "Happening next" },
-    "campuses": { "body": "campus chapters" },
-    "initiatives": { "title": "initiatives", "body": "From debates to theatre" }
+    "members": {
+      "body": "members practising together"
+    },
+    "batch": {
+      "title": "4 people per batch",
+      "body": "Fluency sessions with Mrs. Shweta Shukla"
+    },
+    "talks": {
+      "title": "Leaders who came to talk",
+      "body": "Bain, Paytm, Volvo India and more"
+    },
+    "streak": {
+      "title": "Wins become certificates",
+      "body": "A loss never takes your rank"
+    },
+    "quiz": {
+      "title": "3 questions, your circles",
+      "options": [
+        "Speaking",
+        "Friends",
+        "Startups"
+      ]
+    },
+    "circle": {
+      "title": "Strangers become family",
+      "body": "Wellness circles of 10 to 12 peers who have your back."
+    },
+    "events": {
+      "title": "Happening next"
+    },
+    "campuses": {
+      "body": "campus chapters"
+    },
+    "initiatives": {
+      "title": "initiatives",
+      "body": "From debates to theatre"
+    }
   },
   "partners": {
     "title": "Partner with us",
     "lead": "Colleges, brands and founders build with InteractUp too.",
-    "college": { "title": "Send your students to New Delhi", "body": "2 to 7 days of live market challenges and observed leadership." },
-    "brand": { "title": "Reach India's next leaders", "body": "Sponsor showcases and host leader talks." },
-    "founder": { "title": "Building something?", "body": "Weekly check-ins, co-founder matching, pitch practice.", "steps": ["Test", "Match", "Pitch"] }
+    "college": {
+      "title": "Send your students to New Delhi",
+      "body": "2 to 7 days of live market challenges and observed leadership."
+    },
+    "brand": {
+      "title": "Reach India's next leaders",
+      "body": "Sponsor showcases and host leader talks."
+    },
+    "founder": {
+      "title": "Building something?",
+      "body": "Weekly check-ins, co-founder matching, pitch practice.",
+      "steps": [
+        "Test",
+        "Match",
+        "Pitch"
+      ]
+    }
   }
 }

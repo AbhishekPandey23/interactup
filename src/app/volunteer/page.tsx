@@ -1,64 +1,86 @@
 import type { Metadata } from "next";
+import { BentoGrid, BentoTile, GlowBackdrop } from "@/components/home/bento";
+import { JourneyVisual } from "@/components/home/journey-visuals";
+import { ScrollStatement } from "@/components/home/scroll-statement";
 import { InquiryForm } from "@/components/site/inquiry-form";
-import { PageIntro } from "@/components/site/page-intro";
+import { pageNumber } from "@/components/site/nav-links";
 import { Section, SectionHeader } from "@/components/site/section";
-import { volunteerContent as c } from "@/lib/content";
+import { SectionRail } from "@/components/site/section-rail";
+import { SpecList, SplitIntro, StepTrack } from "@/components/site/story";
+import { buttonVariants } from "@/components/ui/button";
+import { pageStories, volunteerContent as c } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Volunteer: National Core Committee",
   description: c.lead,
 };
 
+const SECTIONS = [
+  { id: "roles", label: "Roles" },
+  { id: "benefits", label: "Benefits" },
+  { id: "apply", label: "Apply" },
+];
+
 export default function VolunteerPage() {
+  const place = pageNumber("/volunteer");
   return (
     <>
-      <PageIntro title="Join the National Core Committee" lead={c.lead}>
-        <a href="#apply" className="inline-flex h-12 items-center rounded-full bg-primary px-6 text-base font-medium text-primary-foreground hover:bg-primary/85">
-          Apply to volunteer
-        </a>
-      </PageIntro>
+      <SplitIntro
+        place={place?.label}
+        caption="Volunteer · National Core Committee"
+        title="Run it with us."
+        pill="with us"
+        lead={c.lead}
+        actions={
+          <a href="#apply" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-6 text-base")}>
+            Apply to volunteer
+          </a>
+        }
+        visual={
+          <div aria-hidden className="flex justify-center">
+            <JourneyVisual id="lead" />
+          </div>
+        }
+      />
 
-      <Section innerClassName="pt-6 sm:pt-8">
-        <SectionHeader title="Where you can help" />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {c.roles.map((role) => (
-            <li key={role.title} className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="font-semibold">{role.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{role.body}</p>
-            </li>
+      <ScrollStatement label="Why volunteer" text={pageStories.volunteer.statement} highlight={pageStories.volunteer.highlight} />
+
+      <Section id="roles" className="relative isolate">
+        <GlowBackdrop className="opacity-60" />
+        <SectionHeader index={1} kicker="Roles" title="Where you can help" />
+        <BentoGrid className="mt-10">
+          {c.roles.map((role, i) => (
+            <BentoTile key={role.title} size={i === 0 ? "large" : i === 3 ? "wide" : "small"} tone={i === 0 ? "ink" : i === 3 ? "accent" : "glass"}>
+              <p className="label-mono opacity-70">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-auto text-2xl leading-tight font-semibold tracking-tight">{role.title}</h3>
+              <p className="mt-1 text-sm opacity-80">{role.body}</p>
+            </BentoTile>
           ))}
-        </ul>
+        </BentoGrid>
       </Section>
 
-      <Section className="bg-secondary/60">
-        <SectionHeader title="What every tenure gives you" lead="Earned through real work, documented so you can show it." />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {c.benefits.map((benefit) => (
-            <li key={benefit.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-              <h3 className="text-lg font-semibold">{benefit.title}</h3>
-              <p className="mt-1 text-muted-foreground">{benefit.body}</p>
-            </li>
-          ))}
-        </ul>
+      <Section id="benefits">
+        <div className="grid items-start gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeader index={2} kicker="Benefits" title="What every tenure gives you" lead="Earned through real work, documented so you can show it." />
+            <SpecList className="mt-8" items={c.benefits} tone="violet" />
+          </div>
+          <div className="relative overflow-hidden rounded-[2rem] bg-violet p-8 text-violet-foreground">
+            <p className="label-mono opacity-80">Your tenure, on paper</p>
+            <p className="mt-6 font-heading text-4xl leading-[1] font-semibold tracking-[-0.04em] sm:text-5xl">Offer letter. Certificate. Recommendation.</p>
+            <p className="mt-4 max-w-sm opacity-85">Three documents you can show colleges and employers, each tied to the work you actually did.</p>
+          </div>
+        </div>
       </Section>
 
       <Section id="apply">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+        <SectionHeader index={3} kicker="Apply" title="Three steps to join" />
+        <StepTrack steps={c.steps} className="mt-12" />
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <SectionHeader title="How to apply" />
-            <ol className="mt-6 grid gap-5">
-              {c.steps.map((step, index) => (
-                <li key={step.title} className="flex gap-4">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-accent-foreground">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-semibold">{step.title}</h3>
-                    <p className="text-sm text-muted-foreground">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <p className="label-mono text-muted-foreground">Step 01 · Send your interest</p>
+            <p className="mt-3 text-3xl leading-tight font-semibold tracking-tight">Takes a minute. Opens WhatsApp with your details ready.</p>
           </div>
           <InquiryForm
             kind="volunteer"
@@ -72,6 +94,8 @@ export default function VolunteerPage() {
           />
         </div>
       </Section>
+
+      <SectionRail sections={SECTIONS} />
     </>
   );
 }
