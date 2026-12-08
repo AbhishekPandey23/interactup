@@ -1,28 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Building2, GraduationCap, Megaphone, Rocket } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { Role, RoleId } from "@/content/types";
+import { readRole, setRole, subscribeRole } from "@/lib/role-store";
 import { cn } from "@/lib/utils";
-
-const STORAGE_KEY = "interactup-role";
-
-function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
-}
-
-function readSaved() {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    // Storage can be blocked (private mode, strict settings); fall back to the default path.
-    return null;
-  }
-}
 
 const roleStyle: Record<RoleId, { icon: typeof GraduationCap; tint: string; ring: string }> = {
   student: { icon: GraduationCap, tint: "bg-accent text-accent-foreground", ring: "ring-primary" },
@@ -32,20 +17,10 @@ const roleStyle: Record<RoleId, { icon: typeof GraduationCap; tint: string; ring
 };
 
 export function RolePicker({ roles }: { roles: Role[] }) {
-  // Remember the visitor's path between visits (light, per-browser convenience).
-  const saved = useSyncExternalStore(subscribe, readSaved, () => null);
-  const [picked, setPicked] = useState<RoleId | null>(null);
-  const savedValid = saved && roles.some((r) => r.id === saved) ? (saved as RoleId) : null;
-  const selected: RoleId = picked ?? savedValid ?? "student";
-
-  function choose(id: RoleId) {
-    setPicked(id);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, id);
-    } catch {
-      /* storage unavailable: the choice still applies for this visit */
-    }
-  }
+  // The chosen path is shared with the 3D hero (tapping a bubble picks a path) and remembered between visits.
+  const saved = useSyncExternalStore(subscribeRole, readRole, () => null);
+  const selected: RoleId = saved && roles.some((r) => r.id === saved) ? (saved as RoleId) : "student";
+  const choose = setRole;
 
   const role = roles.find((r) => r.id === selected) ?? roles[0];
 

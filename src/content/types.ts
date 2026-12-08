@@ -62,6 +62,7 @@ export type SiteContent = {
   name: string;
   tagline: string;
   description: string;
+  hero: { headline: string[]; lead: string; proof: string[]; sceneHint: string };
   mission: string;
   stats: Stat[];
   contact: {
@@ -159,7 +160,27 @@ export type SpeakContent = {
   tips: string[];
 };
 
-export type QuizOption = { id: string; label: string };
+type Tile = { title: string; body: string };
+
+export type HomeContent = {
+  story: {
+    title: string;
+    lead: string;
+    speak: Tile & { topic: string; sample: { label: string; value: string }[]; sampleNote: string };
+    members: { body: string };
+    batch: Tile;
+    talks: Tile;
+    streak: Tile;
+    quiz: { title: string; options: string[] };
+    circle: Tile;
+    events: { title: string };
+    campuses: { body: string };
+    initiatives: Tile;
+  };
+  partners: { title: string; lead: string; college: Tile; brand: Tile; founder: Tile & { steps: string[] } };
+};
+
+export type QuizOption ={ id: string; label: string };
 
 export type QuizContent = {
   questions: { id: "profile" | "priority" | "commitment"; question: string; options: QuizOption[] }[];

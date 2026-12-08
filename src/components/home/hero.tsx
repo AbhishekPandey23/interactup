@@ -1,39 +1,42 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { siteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { HeroVisual } from "./hero-visual";
 
 export function Hero() {
+  const { hero } = siteContent;
   return (
     <section className="relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 -right-24 size-[28rem] rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute -bottom-40 -left-24 size-[26rem] rounded-full bg-college/15 blur-3xl" />
-      </div>
-      <div className="relative mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24 sm:pb-16">
-        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-          <Sparkles className="size-3.5 text-primary" />
-          14+ active initiatives, 100% free
-        </p>
-        <h1 className="mt-6 max-w-3xl text-5xl leading-[1.02] font-bold sm:text-7xl">
-          Find your voice.
-          <br />
-          <span className="text-primary">Find your people.</span>
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted-foreground">{siteContent.description}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="#paths" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-6 text-base")}>
-            Choose your path <ArrowRight data-icon="inline-end" />
-          </Link>
-          <Link
-            href="/guide"
-            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-full px-6 text-base")}
-          >
-            Find your circle
-          </Link>
+      <div className="mx-auto grid max-w-6xl items-center gap-4 px-4 pt-10 pb-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pt-14 lg:pb-16">
+        <div className="relative z-10">
+          <h1 className="text-5xl leading-[0.98] font-bold text-balance sm:text-7xl lg:text-[4.25rem]">
+            {hero.headline[0]}
+            <span className="block text-primary">{hero.headline[1]}</span>
+          </h1>
+          <p className="mt-5 max-w-md text-lg text-pretty text-muted-foreground">{hero.lead}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="#paths" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-6 text-base")}>
+              Choose your path <ArrowRight data-icon="inline-end" aria-hidden />
+            </Link>
+            <Link
+              href="/guide"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-full px-6 text-base")}
+            >
+              Find your circle
+            </Link>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground">
+            {hero.proof.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="mt-10 max-w-md text-sm italic text-muted-foreground">&ldquo;{siteContent.tagline}&rdquo;</p>
+        <HeroVisual hint={hero.sceneHint} className="mx-auto aspect-square w-full max-w-[22rem] sm:max-w-md lg:max-w-none" />
       </div>
     </section>
   );

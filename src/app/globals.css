@@ -161,6 +161,11 @@
   --success: oklch(0.527 0.137 150);
   --success-soft: oklch(0.962 0.044 157);
   --success-soft-foreground: oklch(0.393 0.095 152);
+  /* Bright path colours for the 3D hero bubbles (read at runtime by hero-scene.tsx) */
+  --path-student: oklch(0.64 0.2 37);
+  --path-college: oklch(0.511 0.262 277);
+  --path-brand: oklch(0.696 0.17 162);
+  --path-founder: oklch(0.769 0.188 70);
   --gold-soft: oklch(0.924 0.12 96);
   --silver-soft: oklch(0.929 0.013 256);
   --bronze-soft: oklch(0.901 0.076 70);
@@ -184,6 +189,21 @@
   --color-gold-soft: var(--gold-soft);
   --color-silver-soft: var(--silver-soft);
   --color-bronze-soft: var(--bronze-soft);
+}
+
+@keyframes voice-wave {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@utility animate-voice-wave {
+  animation: voice-wave 1.1s ease-in-out infinite;
+  transform-origin: center;
 }
 
 @utility scrollbar-thin {

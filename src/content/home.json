@@ -1,0 +1,33 @@
+{
+  "story": {
+    "title": "Inside InteractUp",
+    "lead": "Speak, connect, compete and grow. Pick a tile to start.",
+    "speak": {
+      "title": "Speak for 30 seconds",
+      "body": "A surprise topic, a timer and an honest scorecard.",
+      "topic": "Defend your favourite street food as the best in India",
+      "sample": [
+        { "label": "Fluency", "value": "86" },
+        { "label": "Pace", "value": "142 wpm" },
+        { "label": "Fillers", "value": "2" }
+      ],
+      "sampleNote": "Example scorecard"
+    },
+    "members": { "body": "members practising together" },
+    "batch": { "title": "4 people per batch", "body": "Fluency sessions with Mrs. Shweta Shukla" },
+    "talks": { "title": "Leaders who came to talk", "body": "Bain, Paytm, Volvo India and more" },
+    "streak": { "title": "Wins become certificates", "body": "A loss never takes your rank" },
+    "quiz": { "title": "3 questions, your circles", "options": ["Speaking", "Friends", "Startups"] },
+    "circle": { "title": "Strangers become family", "body": "Wellness circles of 10 to 12 peers who have your back." },
+    "events": { "title": "Happening next" },
+    "campuses": { "body": "campus chapters" },
+    "initiatives": { "title": "initiatives", "body": "From debates to theatre" }
+  },
+  "partners": {
+    "title": "Partner with us",
+    "lead": "Colleges, brands and founders build with InteractUp too.",
+    "college": { "title": "Send your students to New Delhi", "body": "2 to 7 days of live market challenges and observed leadership." },
+    "brand": { "title": "Reach India's next leaders", "body": "Sponsor showcases and host leader talks." },
+    "founder": { "title": "Building something?", "body": "Weekly check-ins, co-founder matching, pitch practice.", "steps": ["Test", "Match", "Pitch"] }
+  }
+}

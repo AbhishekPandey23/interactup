@@ -8,6 +8,7 @@ import impact from "@/content/impact.json";
 import gallery from "@/content/gallery.json";
 import partners from "@/content/partners.json";
 import tools from "@/content/tools.json";
+import home from "@/content/home.json";
 import type {
   Announcement,
   BrandsContent,
@@ -15,6 +16,7 @@ import type {
   FoundersContent,
   GalleryItem,
   GrowContent,
+  HomeContent,
   ImmersionContent,
   ImpactContent,
   Initiative,
@@ -41,6 +43,7 @@ export const volunteerContent = partners.volunteer as VolunteerContent;
 export const speakContent = tools.speak as SpeakContent;
 export const growContent = tools.grow as GrowContent;
 export const quizContent = tools.quiz as QuizContent;
+export const homeContent = home as HomeContent;
 
 export const categoryLabel: Record<InitiativeCategory, string> = {
   speaking: "Public speaking",

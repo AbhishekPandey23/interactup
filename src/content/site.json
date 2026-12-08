@@ -2,6 +2,12 @@
   "name": "InteractUp",
   "tagline": "You don't have to be great to start, but you have to start to be great.",
   "description": "A national youth community where students beat stage fear, build real friendships and lead initiatives. 100% free to join.",
+  "hero": {
+    "headline": ["Find your voice.", "Find your people."],
+    "lead": "Beat stage fear, make real friends and lead something you care about. Free for every student in India.",
+    "proof": ["5,000+ members", "14+ initiatives", "100% free to join"],
+    "sceneHint": "Tap a bubble to pick your path"
+  },
   "mission": "InteractUp started with one goal: help college students, young MBAs and early professionals find their voice. We replace stage anxiety with practice, and transactional networking with a peer-led community that actually has your back.",
   "stats": [
     { "value": 5000, "suffix": "+", "label": "Members active online" },

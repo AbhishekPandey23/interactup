@@ -19,7 +19,9 @@ Avoid the dark stage/spotlight/theatre look; several competing entries already u
 ## Stack
 - Next.js 16 (App Router, Turbopack, Cache Components on) + TypeScript. Read node_modules/next/dist/docs before using unfamiliar APIs.
 - Tailwind CSS v4, shadcn/ui (base-nova style, built on @base-ui/react: use `render` props, not Radix `asChild`)
-- motion (`motion/react`) for animation, lucide-react icons
+- motion (`motion/react`) for animation, lucide-react icons. No GSAP: motion covers scroll-linked effects.
+- three + @react-three/fiber + @react-three/drei for the home hero only (`hero-scene.tsx`): loaded with `next/dynamic` after idle, skipped on no-WebGL / Save-Data / low-memory devices (CSS poster instead), paused off screen, 1x DPR on phones, still under reduced motion. Colours come from the `--path-*` tokens.
+- Home is hero + role picker + two bento grids (`bento.tsx`, `story-bento.tsx`, `partner-band.tsx`); copy in `src/content/home.json`. `Reveal`, `ParallaxImage`, `CountUp` in `src/components/motion/` keep server HTML visible (no hidden-until-JS content).
 - Supabase (project omshnvxhetxjxoicpryx): `inquiries` table, insert-only for the publishable key; schema in `supabase/migrations/`. Server action `src/lib/inquiries.ts`; env vars in `.env.example`.
 - GitHub: https://github.com/AbhishekPandey23/interactup (push `main`)
 - Planned: Gemini API (free tier) for the AI Guide, Vercel hosting
