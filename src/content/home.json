@@ -58,95 +58,157 @@
       }
     ]
   },
-  "statement": {
-    "text": "Most students never get a real chance to speak up. At InteractUp you get one every single week, in a room full of people who cheer for you.",
-    "highlight": [
-      "speak",
-      "every",
-      "week",
-      "cheer"
+  "chapters": {
+    "title": "Pick your next chapter.",
+    "lead": "Find the circle for where you are now. Take a look around, join in two taps, and see what you could make of it.",
+    "items": [
+      {
+        "title": "Certified Fluency Sessions",
+        "image": "/images/gallery/orators_arena.png",
+        "fit": "poster",
+        "href": "/initiatives/fluency-sessions",
+        "tags": [
+          "Speaking",
+          "4 per batch",
+          "Free"
+        ]
+      },
+      {
+        "title": "Weekend Showcases",
+        "image": "/images/gallery/speaking_battle.png",
+        "fit": "poster",
+        "href": "/initiatives/weekend-showcases",
+        "tags": [
+          "Debates",
+          "Weekends",
+          "Certificates"
+        ]
+      },
+      {
+        "title": "Connect Circle",
+        "image": "/images/immersion/workshop.jpg",
+        "fit": "photo",
+        "href": "/initiatives/connect-circle",
+        "tags": [
+          "Wellness",
+          "10 to 12 peers",
+          "Free"
+        ]
+      },
+      {
+        "title": "Leader talks",
+        "image": "/images/gallery/bain_talk.png",
+        "fit": "poster",
+        "href": "/impact#gallery",
+        "tags": [
+          "Talks",
+          "Live",
+          "Free"
+        ]
+      },
+      {
+        "title": "University Immersion Program",
+        "image": "/images/immersion/market-challenge.jpg",
+        "fit": "photo",
+        "href": "/colleges",
+        "tags": [
+          "Colleges",
+          "New Delhi",
+          "2 to 7 days"
+        ]
+      },
+      {
+        "title": "Startup Launchpad",
+        "image": "/images/gallery/startup_scaleup.png",
+        "fit": "poster",
+        "href": "/founders",
+        "tags": [
+          "Founders",
+          "Weekly",
+          "Free"
+        ]
+      },
+      {
+        "title": "Professionals meetups",
+        "image": "/images/gallery/meetup_bangalore.png",
+        "fit": "poster",
+        "href": "/initiatives/professionals-mba",
+        "tags": [
+          "City meetups",
+          "MBA and CA",
+          "Free"
+        ]
+      },
+      {
+        "title": "National Core Committee",
+        "image": "/images/immersion/evening.jpg",
+        "fit": "photo",
+        "href": "/volunteer",
+        "tags": [
+          "Volunteer",
+          "One tenure",
+          "Certificate"
+        ]
+      }
     ]
   },
-  "story": {
-    "title": "Inside InteractUp",
-    "lead": "Speak, connect, compete and grow. Pick a tile to start.",
-    "speak": {
-      "title": "Speak for 30 seconds",
-      "body": "A surprise topic, a timer and an honest scorecard.",
-      "topic": "Defend your favourite street food as the best in India",
-      "sample": [
-        {
-          "label": "Fluency",
-          "value": "86"
-        },
-        {
-          "label": "Pace",
-          "value": "142 wpm"
-        },
-        {
-          "label": "Fillers",
-          "value": "2"
-        }
-      ],
-      "sampleNote": "Example scorecard"
+  "faq": {
+    "label": "FAQ",
+    "title": [
+      "Good",
+      "questions"
+    ],
+    "lead": "Everything people ask before they join. Still unsure? Message us, a real person answers.",
+    "cta": {
+      "label": "Ask a question",
+      "href": "/contact"
     },
-    "members": {
-      "body": "members practising together"
-    },
-    "batch": {
-      "title": "4 people per batch",
-      "body": "Fluency sessions with Mrs. Shweta Shukla"
-    },
-    "talks": {
-      "title": "Leaders who came to talk",
-      "body": "Bain, Paytm, Volvo India and more"
-    },
-    "streak": {
-      "title": "Wins become certificates",
-      "body": "A loss never takes your rank"
-    },
-    "quiz": {
-      "title": "3 questions, your circles",
-      "options": [
-        "Speaking",
-        "Friends",
-        "Startups"
-      ]
-    },
-    "circle": {
-      "title": "Strangers become family",
-      "body": "Wellness circles of 10 to 12 peers who have your back."
-    },
-    "events": {
-      "title": "Happening next"
-    },
-    "campuses": {
-      "body": "campus chapters"
-    },
-    "initiatives": {
-      "title": "initiatives",
-      "body": "From debates to theatre"
-    }
+    "items": [
+      {
+        "q": "Is InteractUp free?",
+        "a": "Almost everything is. Two things are paid and say so upfront: LinkedIn Personal Branding (₹2,500, lifetime access) and the University Immersion Program for colleges (from ₹3,000 per student per day)."
+      },
+      {
+        "q": "Who can join?",
+        "a": "College students, MBA and CA students, young professionals, founders and creatives. You do not need any experience."
+      },
+      {
+        "q": "How do I start?",
+        "a": "Join the free WhatsApp community, or answer three quick questions on Find your circle and we will suggest where to begin."
+      },
+      {
+        "q": "I am scared of speaking. Is this for me?",
+        "a": "Yes, that is who it is built for. Fluency batches have only 4 people, and the 30-second speaker booth lets you practise alone first."
+      },
+      {
+        "q": "Is it online or offline?",
+        "a": "Most sessions are online every week. City meetups, like the Bangalore professionals mixer, and campus chapters happen offline."
+      },
+      {
+        "q": "Do I get certificates?",
+        "a": "Yes. Wins in showcases and debates move you up a ladder of certificates, each with an ID you can add to your CV and LinkedIn."
+      },
+      {
+        "q": "Can I volunteer?",
+        "a": "Yes. The National Core Committee runs InteractUp. A tenure comes with an offer letter, a certificate and a letter of recommendation."
+      },
+      {
+        "q": "How can my college or brand partner?",
+        "a": "Colleges can request a proposal for the University Immersion Program. Brands can send a brief to sponsor showcases or host leader talks."
+      }
+    ]
   },
-  "partners": {
-    "title": "Partner with us",
-    "lead": "Colleges, brands and founders build with InteractUp too.",
-    "college": {
-      "title": "Send your students to New Delhi",
-      "body": "2 to 7 days of live market challenges and observed leadership."
+  "joinDrop": {
+    "title": [
+      "Never miss",
+      "a stage."
+    ],
+    "lead": "Debates, open slots and new circles land in the WhatsApp community first. One tap to join, one tap to leave.",
+    "card": {
+      "title": "Join the community",
+      "body": "5,000+ members. Weekend debates, news and every new opportunity.",
+      "cta": "Join on WhatsApp"
     },
-    "brand": {
-      "title": "Reach India's next leaders",
-      "body": "Sponsor showcases and host leader talks."
-    },
-    "founder": {
-      "title": "Building something?",
-      "body": "Weekly check-ins, co-founder matching, pitch practice.",
-      "steps": [
-        "Test",
-        "Match",
-        "Pitch"
-      ]
-    }
+    "note": "No spam, only stages"
   }
 }

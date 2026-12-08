@@ -123,9 +123,11 @@
     letter-spacing: -0.015em;
   }
   /* Big display type runs tight; small headings keep normal spacing so they stay readable. */
+  /* Big display type: medium weight, very tight, like a printed poster. */
   h1,
   h2 {
-    letter-spacing: -0.045em;
+    font-weight: 500;
+    letter-spacing: -0.055em;
   }
 }
 
@@ -243,6 +245,50 @@
 
 @utility animate-artifact-float {
   animation: artifact-float 5.5s ease-in-out infinite;
+}
+
+/* A tab hanging from a dark bar, with inverted (scooped) corners where it meets the bar. */
+@utility tab-scoop {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+  &::before {
+    left: -1rem;
+    background: radial-gradient(circle at 0 100%, transparent 1rem, var(--foreground) 1.02rem);
+  }
+  &::after {
+    right: -1rem;
+    background: radial-gradient(circle at 100% 100%, transparent 1rem, var(--foreground) 1.02rem);
+  }
+}
+
+/* The same tab, hanging up from the bottom edge of the screen. */
+@utility tab-scoop-bottom {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+  &::before {
+    left: -1rem;
+    background: radial-gradient(circle at 0 0, transparent 1rem, var(--foreground) 1.02rem);
+  }
+  &::after {
+    right: -1rem;
+    background: radial-gradient(circle at 100% 0, transparent 1rem, var(--foreground) 1.02rem);
+  }
 }
 
 @utility scrollbar-thin {

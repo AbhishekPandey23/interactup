@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { siteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { FooterClosing } from "./footer-closing";
 import { Logo } from "./logo";
 import { navGroups } from "./nav-links";
 import { SmartLink } from "./smart-link";
@@ -11,22 +14,33 @@ export function SiteFooter() {
   const { footer } = siteContent;
   return (
     <footer>
-      <div className="mx-auto max-w-6xl px-4 pt-20 pb-16 text-center sm:px-6 sm:pt-28">
-        <p className="label-mono text-muted-foreground">{footer.caption}</p>
-        <p className="mx-auto mt-5 max-w-4xl font-heading text-5xl leading-[0.95] font-semibold tracking-[-0.045em] text-balance sm:text-7xl">
-          {footer.closing[0]} <span className="text-primary">{footer.closing[1]}</span>
-        </p>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">{footer.sub}</p>
-        <SmartLink
-          href={siteContent.links.whatsappCommunity}
-          className={cn(buttonVariants({ size: "lg" }), "mt-8 h-12 rounded-full px-7 text-base")}
-        >
-          Join on WhatsApp
-        </SmartLink>
-      </div>
+      <Suspense fallback={null}>
+        <FooterClosing>
+          <div className="mx-auto max-w-6xl px-4 pt-20 pb-16 text-center sm:px-6 sm:pt-28">
+            <p className="label-mono text-muted-foreground">{footer.caption}</p>
+            <p className="mx-auto mt-5 max-w-4xl font-heading text-5xl leading-[0.92] font-medium tracking-[-0.055em] text-balance sm:text-8xl">
+              {footer.closing[0]} <span className="text-primary">{footer.closing[1]}</span>
+            </p>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">{footer.sub}</p>
+            <SmartLink
+              href={siteContent.links.whatsappCommunity}
+              className={cn(buttonVariants({ size: "lg" }), "mt-8 h-12 rounded-full px-7 text-base")}
+            >
+              Join on WhatsApp
+            </SmartLink>
+          </div>
+        </FooterClosing>
+      </Suspense>
 
-      <div className="mx-2 rounded-t-[2.5rem] bg-foreground text-background sm:mx-4">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 pt-12 pb-10 md:grid-cols-[1.3fr_repeat(3,1fr)]">
+      <div className="relative mx-2 mt-16 rounded-t-[2.5rem] bg-foreground text-background sm:mx-4">
+        {/* The logo sits in a notch cut into the top edge of the panel */}
+        <div
+          aria-hidden
+          className="absolute -top-10 left-1/2 grid size-20 -translate-x-1/2 place-items-center rounded-full bg-foreground ring-8 ring-background"
+        >
+          <Image src="/brand/logo.png" alt="" width={56} height={56} className="size-14 rounded-full bg-background" />
+        </div>
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 pt-16 pb-10 md:grid-cols-[1.3fr_repeat(3,1fr)]">
           <div>
             <Logo inverted />
             <p className="mt-4 max-w-xs text-sm text-background/70">{siteContent.description}</p>

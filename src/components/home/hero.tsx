@@ -3,6 +3,7 @@ import { HeroControls } from "./hero-controls";
 import { HeroDial } from "./hero-dial";
 import { HeroVisual } from "./hero-visual";
 import { RotatingBadge } from "./rotating-badge";
+import { Doodles } from "@/components/site/doodles";
 
 /**
  * A centred headline on the drafting-table background, 3D speech-bubble stickers on both sides,
@@ -14,6 +15,16 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden">
       <HeroVisual layout="sides" media="(min-width: 1024px)" className="absolute inset-0 hidden lg:block" />
+      <Doodles
+        className="z-0"
+        items={[
+          { kind: "plane", tone: "violet", className: "left-[3%] top-[44%] hidden sm:block" },
+          { kind: "sparkle", tone: "violet", className: "left-[22%] top-[60%] hidden lg:block" },
+          { kind: "sparkle", tone: "primary", className: "right-[21%] top-[56%] hidden lg:block" },
+          { kind: "plane", tone: "primary", flip: true, className: "right-[3%] top-[66%]" },
+          { kind: "sparkle", tone: "primary", className: "right-[8%] top-[6%] lg:hidden" },
+        ]}
+      />
 
       <div className="pointer-events-none relative z-10 mx-auto max-w-4xl px-4 pt-12 text-center sm:px-6 lg:pt-20">
         <p className="label-mono text-muted-foreground">{hero.caption}</p>

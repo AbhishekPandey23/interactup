@@ -173,8 +173,6 @@ export type SpeakContent = {
   tips: string[];
 };
 
-type Tile = { title: string; body: string };
-
 export type JourneyChapter = {
   id: "join" | "speak" | "circle" | "win" | "lead";
   short: string;
@@ -184,28 +182,19 @@ export type JourneyChapter = {
 };
 
 export type HomeContent = {
-  heroSwitch: { label: string };
-  journey: { title: string; lead: string; chapters: JourneyChapter[] };
-  /** One big scroll-lit sentence; words in `highlight` turn coral */
-  statement: { text: string; highlight: string[] };
-  story: {
+  /** The "pick your next chapter" carousel: real pictures of what InteractUp runs */
+  chapters: {
     title: string;
     lead: string;
-    speak: Tile & { topic: string; sample: { label: string; value: string }[]; sampleNote: string };
-    members: { body: string };
-    batch: Tile;
-    talks: Tile;
-    streak: Tile;
-    quiz: { title: string; options: string[] };
-    circle: Tile;
-    events: { title: string };
-    campuses: { body: string };
-    initiatives: Tile;
+    items: { title: string; image: string; fit: "poster" | "photo"; href: string; tags: string[] }[];
   };
-  partners: { title: string; lead: string; college: Tile; brand: Tile; founder: Tile & { steps: string[] } };
+  faq: { label: string; title: [string, string]; lead: string; cta: { label: string; href: string }; items: { q: string; a: string }[] };
+  joinDrop: { title: [string, string]; lead: string; card: { title: string; body: string; cta: string }; note: string };
+  heroSwitch: { label: string };
+  journey: { title: string; lead: string; chapters: JourneyChapter[] };
 };
 
-export type QuizOption ={ id: string; label: string };
+export type QuizOption = { id: string; label: string };
 
 export type QuizContent = {
   questions: { id: "profile" | "priority" | "commitment"; question: string; options: QuizOption[] }[];

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import type { JourneyChapter } from "@/content/types";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
+import { Doodles } from "@/components/site/doodles";
 import { DialFace, DialNeedle } from "./dial";
 import { JourneyVisual } from "./journey-visuals";
 
@@ -143,6 +144,13 @@ export function Journey({ title, lead, chapters }: { title: string; lead: string
             />
             <DialNeedle x1={0} y1={CY} x2={R} y2={CY} dot={[R, CY]} />
           </svg>
+
+          <Doodles
+            items={[
+              { kind: "plane", tone: "violet", className: "left-[12%] top-[22%]" },
+              { kind: "plane", tone: "primary", flip: true, className: "right-[10%] top-[58%]" },
+            ]}
+          />
 
           {/* The chapter's picture, inside the dial */}
           <div aria-hidden className="absolute top-1/2 left-[2vw] w-[min(40vh,28vw)] -translate-y-1/2">

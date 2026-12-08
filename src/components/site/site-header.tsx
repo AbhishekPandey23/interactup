@@ -15,11 +15,11 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="h-1.5 bg-foreground" />
-      <div className="mx-auto flex max-w-[90rem] items-start justify-between gap-4 px-3 sm:px-5">
-        <div className="pointer-events-auto rounded-b-2xl bg-foreground py-1.5 pr-4 pl-2 text-background">
+      <div className="mx-auto flex max-w-[90rem] items-start justify-between gap-4 px-6 sm:px-8">
+        <div className="tab-scoop pointer-events-auto rounded-b-2xl bg-foreground py-1.5 pr-4 pl-2 text-background">
           <Logo inverted />
         </div>
-        <div className="pointer-events-auto flex items-center gap-1 rounded-b-2xl bg-foreground py-1.5 pr-1.5 pl-2 text-background">
+        <div className="tab-scoop pointer-events-auto flex items-center gap-1 rounded-b-2xl bg-foreground py-1.5 pr-1.5 pl-2 text-background">
           <Suspense fallback={<DesktopNavFallback />}>
             <DesktopNav />
           </Suspense>
