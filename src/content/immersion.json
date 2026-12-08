@@ -1,0 +1,98 @@
+{
+  "title": "University Immersion Program, New Delhi",
+  "lead": "Multi-day programmes where your students run live market challenges, strategy games and expert-led workshops, while trained observers track how they lead.",
+  "facts": [
+    { "label": "Duration", "value": "2 to 7 days" },
+    { "label": "Cohort size", "value": "20+ students" },
+    { "label": "Location", "value": "New Delhi" },
+    { "label": "Starting from", "value": "₹3,000 per student per day" }
+  ],
+  "ratePerStudentPerDay": 3000,
+  "dayOptions": [2, 4, 7],
+  "minCohort": 20,
+  "cycle": [
+    { "title": "Applied simulation", "body": "Students work through ambiguous briefs, live markets and limited resources." },
+    { "title": "Facilitated debrief", "body": "External trainers unpack decisions, biases and team dynamics after every round." },
+    { "title": "360° observation", "body": "Observers track leadership, composure and analytical clarity, beyond grades." },
+    { "title": "Faculty insights", "body": "Your institution receives a written cohort summary of strengths and growth areas." }
+  ],
+  "competencies": [
+    "Leadership and decision-making",
+    "Teamwork and collaboration",
+    "Critical thinking and logic",
+    "Communication and negotiation",
+    "Creativity and innovation",
+    "Adaptability and composure",
+    "Entrepreneurial initiative",
+    "Analytical and data reasoning",
+    "Digital and technical fluency",
+    "Ethical judgement",
+    "Executive stage presence",
+    "Crisis and resource management"
+  ],
+  "workshops": [
+    { "title": "Personality and leadership workshops", "body": "Expert-led sessions with external trainers on self-awareness and executive presence." },
+    { "title": "AdMack", "body": "Teams turn an unexpected product brief into a persuasive advertising campaign." },
+    { "title": "Business pitch", "body": "Shape a raw concept into a structured pitch that holds up to questions, against the clock." },
+    { "title": "Spotlight Arena and Creative Showdown", "body": "Spontaneous speaking on stage, plus unconventional team challenges." }
+  ],
+  "assessment": {
+    "body": "Every round earns InteractUp Credits, a programme currency that decides resources, accountability and the final awards. Observers score each student on seven dimensions.",
+    "dimensions": [
+      "Leadership and ownership",
+      "Confidence and expression",
+      "Initiative and risk-taking",
+      "Emotional intelligence",
+      "Negotiation and tact",
+      "Decisions under pressure",
+      "Team accountability"
+    ]
+  },
+  "marketChallenge": {
+    "title": "The Real Delhi Market Challenge",
+    "body": "Teams get a starting amount and must grow it through real tasks in a live Delhi market, using unit economics, customer discovery and live negotiation.",
+    "skills": [
+      "Spotting opportunities",
+      "Pricing and margins",
+      "Live stakeholder negotiation",
+      "Making the most of capital",
+      "Customer and market discovery",
+      "Digital and pitch analytics"
+    ]
+  },
+  "evenings": [
+    { "title": "Live music and jam", "body": "An invited artist, then an open sing-along." },
+    { "title": "Open-stage showcase", "body": "Students perform, speak or present to the whole cohort." },
+    { "title": "Grand finale and awards", "body": "Final standings and InteractUp Credit honours." }
+  ],
+  "schedule": [
+    { "title": "Core programme", "days": "2 days", "body": "Workshops, the market challenge and the finale. Day 3 is check-out." },
+    { "title": "Extended", "days": "4 days", "body": "Adds strategy games, technical sprints and more of Delhi." },
+    { "title": "Full immersion", "days": "7 days", "body": "Adds industry visits and deeper Delhi and NCR circuits." }
+  ],
+  "included": [
+    "Student accommodation",
+    "Meals throughout",
+    "Simulations and market challenges",
+    "Expert-led workshops and facilitators",
+    "Behaviour tracking and InteractUp Credits",
+    "Strategy games and technical sprints",
+    "Guided Delhi sightseeing",
+    "On-ground coordination and all materials"
+  ],
+  "outcomes": [
+    "More confident public speaking",
+    "Practical teamwork and leadership",
+    "Sharper analytical decisions",
+    "Adaptability in unfamiliar places",
+    "Entrepreneurial and quantitative thinking",
+    "Clear sense of personal strengths",
+    "Exposure to a new city and other campuses",
+    "Access to future summits and arenas"
+  ],
+  "pathways": [
+    { "title": "International Youth Summit", "body": "The December edition: global themes, discussions and cross-university collaboration." },
+    { "title": "Special Winners' Arena", "body": "Top performers compete with winners from other InteractUp platforms." }
+  ],
+  "pathwaysNote": "Subject to each event's eligibility and selection."
+}

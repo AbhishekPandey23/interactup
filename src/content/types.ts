@@ -1,3 +1,6 @@
+// Types for everything in src/content/*.json.
+// Links: a value starting with "/" is a page on this site; anything else opens in a new tab.
+
 export type RoleId = "student" | "college" | "brand" | "founder";
 
 export type Role = {
@@ -9,27 +12,48 @@ export type Role = {
   highlights: { title: string; body: string; href: string }[];
 };
 
-export type InitiativeCategory = "speaking" | "wellness" | "career" | "startup" | "creative" | "community";
+export type InitiativeCategory = "speaking" | "wellness" | "career" | "startup" | "creative" | "impact" | "campus";
 
 export type Initiative = {
   id: string;
   name: string;
   category: InitiativeCategory;
+  /** One line for cards */
   summary: string;
+  /** A short paragraph for the detail page */
+  details: string;
+  benefits: string[];
+  /** How often or in what shape it runs */
   format: string;
-  cost: "Free" | "Paid";
+  cost: "Free" | "Paid" | "Invite only";
+  /** Optional price or cost note, e.g. "₹2,500, lifetime access" */
+  costNote?: string;
   audience: string[];
   applyUrl: string;
+  applyLabel: string;
 };
 
 export type EventItem = {
   id: string;
   title: string;
-  kind: "Competition" | "Workshop" | "Challenge";
+  kind: "Competition" | "Workshop" | "Challenge" | "Meetup";
   summary: string;
   applyUrl: string;
-  /** ISO date string; leave empty until InteractUp confirms the date */
+  /** ISO date-time, e.g. "2026-12-20T18:00:00+05:30". Leave empty until InteractUp confirms the date. */
   date: string;
+  /** Minutes; used for the calendar file */
+  durationMinutes: number;
+  location: string;
+};
+
+export type Announcement = {
+  id: string;
+  label: string;
+  /** Shown as written, e.g. "May 2026" */
+  dateLabel: string;
+  title: string;
+  body: string;
+  cta?: { label: string; href: string };
 };
 
 export type Stat = { value: number; suffix: string; label: string };
@@ -38,11 +62,109 @@ export type SiteContent = {
   name: string;
   tagline: string;
   description: string;
+  mission: string;
   stats: Stat[];
+  contact: {
+    phoneDisplay: string;
+    /** Digits only with country code, used for wa.me and tel: links */
+    phone: string;
+    /** Leave empty to hide */
+    instagram: string;
+  };
   links: {
     whatsappCommunity: string;
+    whatsappSpeakingGroup: string;
     whatsappContact: string;
-    partnerForm: string;
     pitchDeckForm: string;
   };
+};
+
+export type Pillar = { title: string; body: string };
+
+export type ImpactContent = {
+  lead: string;
+  metrics: { value: string; label: string; note: string }[];
+  pillars: Pillar[];
+  highlights: { tag: string; title: string; body: string }[];
+  testimonials: { quote: string; name: string; role: string }[];
+};
+
+export type GalleryCategory = "talks" | "battles" | "videos" | "workshops";
+
+export type GalleryItem = {
+  id: string;
+  type: "image" | "video";
+  src: string;
+  width?: number;
+  height?: number;
+  category: GalleryCategory;
+  title: string;
+  body: string;
+};
+
+export type ImmersionContent = {
+  title: string;
+  lead: string;
+  facts: { label: string; value: string }[];
+  ratePerStudentPerDay: number;
+  dayOptions: number[];
+  minCohort: number;
+  cycle: { title: string; body: string }[];
+  competencies: string[];
+  workshops: { title: string; body: string }[];
+  assessment: { body: string; dimensions: string[] };
+  marketChallenge: { title: string; body: string; skills: string[] };
+  evenings: { title: string; body: string }[];
+  schedule: { title: string; days: string; body: string }[];
+  included: string[];
+  outcomes: string[];
+  pathways: { title: string; body: string }[];
+  pathwaysNote: string;
+};
+
+export type BrandsContent = {
+  lead: string;
+  audience: { value: string; label: string }[];
+  formats: { title: string; body: string }[];
+  steps: { title: string; body: string }[];
+};
+
+export type FoundersContent = {
+  lead: string;
+  launchpad: { title: string; body: string; points: { title: string; body: string }[] };
+  initiativeIds: string[];
+};
+
+export type VolunteerContent = {
+  lead: string;
+  roles: { title: string; body: string }[];
+  benefits: { title: string; body: string }[];
+  steps: { title: string; body: string }[];
+};
+
+export type StreakLevel = { name: string; badge: string; tier: "bronze" | "silver" | "gold" };
+
+export type GrowContent = {
+  lead: string;
+  rules: { title: string; body: string }[];
+  levels: StreakLevel[];
+  milestones: { id: string; label: string; template: string }[];
+};
+
+export type SpeakContent = {
+  lead: string;
+  seconds: number;
+  topics: string[];
+  fillerWords: string[];
+  tips: string[];
+};
+
+export type QuizOption = { id: string; label: string };
+
+export type QuizContent = {
+  questions: { id: "profile" | "priority" | "commitment"; question: string; options: QuizOption[] }[];
+  /** Initiative ids to recommend for a priority. Missing priorities fall back to the profile list. */
+  byPriority: Record<string, string[]>;
+  byProfile: Record<string, string[]>;
+  commitmentNotes: Record<string, string>;
 };

@@ -1,0 +1,54 @@
+{
+  "brands": {
+    "lead": "Put your brand in front of 5,000+ students and young professionals who show up to speak, compete and lead.",
+    "audience": [
+      { "value": "5,000+", "label": "Active members online" },
+      { "value": "45+", "label": "Campus chapters" },
+      { "value": "120+", "label": "National showcases run" }
+    ],
+    "formats": [
+      { "title": "Sponsor a showcase", "body": "Title or category sponsorship of a national debate, speaking battle or casing challenge, with your brand on stage and in every recap." },
+      { "title": "Host a leader talk", "body": "A leader from your team runs a live session. Past speakers came from Bain & Company, Paytm and Volvo India." },
+      { "title": "Set a challenge", "body": "Give teams a real brief from your business. You get fresh ideas; students get a real problem to solve." },
+      { "title": "Meet future hires", "body": "Connect with members who have practised speaking, casing and leadership under pressure." }
+    ],
+    "steps": [
+      { "title": "Send your brief", "body": "Tell us who you want to reach and what you have in mind." },
+      { "title": "Get a proposal", "body": "We suggest a format, dates and what you get from it." },
+      { "title": "Go live together", "body": "We run it with you and share a recap afterwards." }
+    ]
+  },
+  "founders": {
+    "lead": "Test your idea in public every week, find people to build with, and get your pitch ready before it matters.",
+    "launchpad": {
+      "title": "Startup Launchpad",
+      "body": "Weekly peer check-ins for early founders. Share what you tried, where you got stuck and what you will test next.",
+      "points": [
+        { "title": "MVP testing", "body": "Put your first version in front of real peers and get honest feedback." },
+        { "title": "Co-founder matching", "body": "Share your startup outline and the skills you need. We introduce you to people who fit." },
+        { "title": "Pitch practice", "body": "Rehearse with builders who will ask the hard questions first." }
+      ]
+    },
+    "initiativeIds": ["startup-launchpad", "blueprint-syndicate", "mind-nutrients", "linkedin-branding"]
+  },
+  "volunteer": {
+    "lead": "The National Core Committee runs InteractUp: events, chapters, design and operations. Join for a tenure and help thousands of students find their voice.",
+    "roles": [
+      { "title": "Events and showcases", "body": "Plan debates and speaking battles, keep time and run feedback." },
+      { "title": "Campus chapters", "body": "Start or grow an InteractUp chapter in your college or city." },
+      { "title": "Design and content", "body": "Make posters, reels and posts for showcases and initiatives." },
+      { "title": "Operations", "body": "Keep registrations, schedules and member support running." }
+    ],
+    "benefits": [
+      { "title": "Offer letter", "body": "An official letter that confirms your role when your tenure starts." },
+      { "title": "Certificate of tenure", "body": "Awarded when you complete your tenure, with a code anyone can verify." },
+      { "title": "Letter of recommendation", "body": "Signed by the founders and written from your real work and conduct." },
+      { "title": "Alumni network", "body": "Lifetime access to past committee members, mentors and alumni meetups." }
+    ],
+    "steps": [
+      { "title": "Send your interest", "body": "Fill the short form below. It opens WhatsApp with your details ready to send." },
+      { "title": "Round 1 chat", "body": "The team checks open roles and talks you through the selection round." },
+      { "title": "Start your tenure", "body": "Get your offer letter and meet your team." }
+    ]
+  }
+}

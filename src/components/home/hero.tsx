@@ -9,7 +9,7 @@ export function Hero() {
     <section className="relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-32 -right-24 size-[28rem] rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute -bottom-40 -left-24 size-[26rem] rounded-full bg-indigo-400/20 blur-3xl" />
+        <div className="absolute -bottom-40 -left-24 size-[26rem] rounded-full bg-college/15 blur-3xl" />
       </div>
       <div className="relative mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24 sm:pb-16">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
@@ -30,7 +30,7 @@ export function Hero() {
             href="/guide"
             className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-full px-6 text-base")}
           >
-            Ask the AI Guide
+            Find your circle
           </Link>
         </div>
         <p className="mt-10 max-w-md text-sm italic text-muted-foreground">&ldquo;{siteContent.tagline}&rdquo;</p>

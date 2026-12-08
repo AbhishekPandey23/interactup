@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
-import { InitiativeCard } from "@/components/home/initiatives-preview";
+import Link from "next/link";
+import { Suspense } from "react";
+import { InitiativeBrowser, InitiativeBrowserFallback } from "@/components/initiatives/initiative-browser";
 import { PageIntro } from "@/components/site/page-intro";
 import { initiativeList } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Initiatives" };
+export const metadata: Metadata = {
+  title: "Initiatives",
+  description: "Every circle, programme and network InteractUp runs: public speaking, wellness, career, startups, creative and social impact.",
+};
 
-// Day 2 (Dec 5): add category filters and a detail panel per initiative.
 export default function InitiativesPage() {
   return (
     <>
-      <PageIntro title="Initiatives" lead="Every circle, programme and network InteractUp runs. Pick one and apply in two taps." />
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 pb-20 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
-        {initiativeList.map((item) => (
-          <InitiativeCard key={item.id} item={item} />
-        ))}
+      <PageIntro
+        title="Initiatives"
+        lead={`${initiativeList.length} circles, programmes and networks. Pick one and apply in two taps, or let us suggest a few.`}
+      >
+        <Link href="/guide" className="text-sm font-semibold text-primary hover:underline">
+          Not sure? Answer 3 questions and we will suggest some
+        </Link>
+      </PageIntro>
+      <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <Suspense fallback={<InitiativeBrowserFallback items={initiativeList} />}>
+          <InitiativeBrowser items={initiativeList} />
+        </Suspense>
       </div>
     </>
   );

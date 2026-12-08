@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Building2, GraduationCap, Megaphone, Rocket } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { Role, RoleId } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -19,15 +19,16 @@ function readSaved() {
   try {
     return window.localStorage.getItem(STORAGE_KEY);
   } catch {
+    // Storage can be blocked (private mode, strict settings); fall back to the default path.
     return null;
   }
 }
 
 const roleStyle: Record<RoleId, { icon: typeof GraduationCap; tint: string; ring: string }> = {
-  student: { icon: GraduationCap, tint: "bg-orange-100 text-orange-700", ring: "ring-orange-400" },
-  college: { icon: Building2, tint: "bg-indigo-100 text-indigo-700", ring: "ring-indigo-400" },
-  brand: { icon: Megaphone, tint: "bg-emerald-100 text-emerald-700", ring: "ring-emerald-400" },
-  founder: { icon: Rocket, tint: "bg-amber-100 text-amber-800", ring: "ring-amber-400" },
+  student: { icon: GraduationCap, tint: "bg-accent text-accent-foreground", ring: "ring-primary" },
+  college: { icon: Building2, tint: "bg-college-soft text-college-soft-foreground", ring: "ring-college" },
+  brand: { icon: Megaphone, tint: "bg-brand-soft text-brand-soft-foreground", ring: "ring-brand" },
+  founder: { icon: Rocket, tint: "bg-founder-soft text-founder-soft-foreground", ring: "ring-founder" },
 };
 
 export function RolePicker({ roles }: { roles: Role[] }) {
@@ -53,19 +54,21 @@ export function RolePicker({ roles }: { roles: Role[] }) {
       <h2 className="text-3xl font-bold sm:text-4xl">One door, four paths</h2>
       <p className="mt-2 text-muted-foreground">Tell us who you are and we will show you where to start.</p>
 
-      <div role="tablist" aria-label="Who are you?" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div role="group" aria-label="Who are you?" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {roles.map((r) => {
           const style = roleStyle[r.id];
           const Icon = style.icon;
           const active = r.id === selected;
           return (
-            <button
+            <Button
               key={r.id}
-              role="tab"
-              aria-selected={active}
+              type="button"
+              variant="outline"
+              aria-pressed={active}
+              aria-controls="path-panel"
               onClick={() => choose(r.id)}
               className={cn(
-                "flex flex-col items-start gap-3 rounded-2xl border border-border bg-card p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md",
+                "h-auto flex-col items-start justify-start gap-3 rounded-2xl bg-card p-4 text-left font-normal whitespace-normal transition-shadow hover:bg-card hover:shadow-md",
                 active && cn("shadow-md ring-2", style.ring)
               )}
             >
@@ -76,7 +79,7 @@ export function RolePicker({ roles }: { roles: Role[] }) {
                 <span className="block text-sm text-muted-foreground">I&apos;m a</span>
                 <span className="block text-lg font-semibold">{r.label}</span>
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -84,7 +87,7 @@ export function RolePicker({ roles }: { roles: Role[] }) {
       <AnimatePresence mode="wait">
         <motion.div
           key={role.id}
-          role="tabpanel"
+          id="path-panel"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}

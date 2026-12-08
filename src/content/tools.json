@@ -1,0 +1,104 @@
+{
+  "speak": {
+    "lead": "Get a surprise topic, speak for 30 seconds and see your pace and filler words. Practise as often as you like.",
+    "seconds": 30,
+    "topics": [
+      "Why pineapple on pizza is a lesson in business strategy",
+      "Explain LinkedIn personal branding to your grandmother",
+      "Should degrees be replaced by real projects?",
+      "Why making friends beats networking",
+      "The one habit that would change your college life",
+      "What makes a good leader in a group project",
+      "Why soft skills are the new hard skills",
+      "If you launched a startup with the person next to you, what would it be?",
+      "The best advice you ever ignored",
+      "Why theatre helps people who fear speaking",
+      "Defend your favourite street food as the best in India",
+      "What would you change about exams, and why?",
+      "Is it better to be early or to be perfect?",
+      "Convince us to try something new this week"
+    ],
+    "fillerWords": ["um", "umm", "uh", "uhh", "er", "like", "basically", "actually", "literally", "you know", "i mean", "kind of", "sort of"],
+    "tips": [
+      "Start with your answer, then give one reason and one example.",
+      "Pause instead of saying um. A one-second pause sounds confident.",
+      "Aim for 120 to 160 words per minute: clear, not rushed."
+    ]
+  },
+  "grow": {
+    "lead": "Win soft-skill competitions, debates and showcases to climb a ladder of verified certificates. A loss never takes your rank away.",
+    "rules": [
+      { "title": "A loss pauses, it doesn't reset", "body": "Lose a match and your streak count goes back to zero, but your level stays saved." },
+      { "title": "Win to resume", "body": "Your next win reclaims your rank. The win after that moves you up." },
+      { "title": "Verified on LinkedIn", "body": "Every certificate carries a verification ID you can add to your CV and LinkedIn." }
+    ],
+    "levels": [
+      { "name": "Bronze 2", "badge": "Bronze medal, level 2", "tier": "bronze" },
+      { "name": "Bronze 1", "badge": "Bronze medal, level 1", "tier": "bronze" },
+      { "name": "Silver 2", "badge": "Silver medal, level 2", "tier": "silver" },
+      { "name": "Silver 1", "badge": "Silver medal, level 1", "tier": "silver" },
+      { "name": "Gold 2", "badge": "Gold medal, level 2", "tier": "gold" },
+      { "name": "Gold 1", "badge": "Gold medal, level 1 (top level)", "tier": "gold" }
+    ],
+    "milestones": [
+      { "id": "fluency", "label": "Finished a fluency session", "template": "I used to freeze when someone handed me a mic. This week, at InteractUp, I made a breakthrough:\n\n\"{win}\"\n\nThe weekly fluency sessions with Mrs. Shweta Shukla have only 4 people per batch, so the feedback is personal. And the community is free for every student.\n\nIf stage fear is holding you back, start small. Start this week.\n\n#InteractUp #PublicSpeaking #Confidence" },
+      { "id": "streak", "label": "Earned a streak certificate", "template": "Consistency beats talent. I just earned a verified certificate on the InteractUp streak ladder:\n\n\"{win}\"\n\nMy favourite part: losing a match never resets your rank, so you keep practising without fear.\n\nWant to practise soft skills with people who cheer for you? Let's connect.\n\n#SoftSkills #CareerGrowth #InteractUp" },
+      { "id": "casing", "label": "Solved a case challenge", "template": "Case challenge: solved.\n\nToday my team of three cracked a business case at InteractUp:\n\n\"{win}\"\n\nNo transactional networking, just people helping each other get better at thinking on their feet.\n\n#CaseStudy #Teamwork #InteractUp" },
+      { "id": "wellness", "label": "Shared a win in Connect Circle", "template": "We talk a lot about CVs and careers, and not enough about having people in your corner. This week in my Connect Circle:\n\n\"{win}\"\n\n10 to 12 peers, a safe space and real support. Strangers really do become family.\n\n#Wellness #StudentLife #InteractUp" },
+      { "id": "startup", "label": "Pitched a startup idea", "template": "Pitch done.\n\nThis week I tested and pitched our early-stage idea to fellow builders at the InteractUp Startup Launchpad:\n\n\"{win}\"\n\nWeekly check-ins, honest feedback and people who actually build. That's how ideas turn into products.\n\n#Startup #Founders #InteractUp" }
+    ]
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "profile",
+        "question": "Which of these describes you best?",
+        "options": [
+          { "id": "student", "label": "College or university student" },
+          { "id": "mba-ca", "label": "MBA, CA or finance student or professional" },
+          { "id": "founder", "label": "Early-stage founder or entrepreneur" },
+          { "id": "professional", "label": "Working professional" },
+          { "id": "creative", "label": "Writer, actor or artist" }
+        ]
+      },
+      {
+        "id": "priority",
+        "question": "What do you want to get better at first?",
+        "options": [
+          { "id": "speaking", "label": "Speaking without stage fear" },
+          { "id": "branding", "label": "Personal branding and LinkedIn" },
+          { "id": "friendship", "label": "Wellness, support and real friends" },
+          { "id": "casing", "label": "Case studies, Excel and valuation" },
+          { "id": "startup", "label": "Pitching and building a startup" }
+        ]
+      },
+      {
+        "id": "commitment",
+        "question": "How much time can you give each week?",
+        "options": [
+          { "id": "weekly", "label": "I can meet every week" },
+          { "id": "biweekly", "label": "Every two weeks or so" },
+          { "id": "casual", "label": "Weekends and when I can" }
+        ]
+      }
+    ],
+    "byPriority": {
+      "speaking": ["fluency-sessions", "weekend-showcases", "speaker-booth"],
+      "branding": ["linkedin-branding", "mind-nutrients"],
+      "friendship": ["connect-circle", "interactup-social", "theatre-collective"],
+      "startup": ["startup-launchpad", "blueprint-syndicate", "mind-nutrients"]
+    },
+    "byProfile": {
+      "student": ["fluency-sessions", "weekend-showcases", "connect-circle"],
+      "mba-ca": ["professionals-mba", "mind-nutrients", "linkedin-branding"],
+      "founder": ["startup-launchpad", "blueprint-syndicate", "linkedin-branding"],
+      "professional": ["professionals-corporate", "connect-circle", "weekend-showcases"],
+      "creative": ["theatre-collective", "weekend-showcases", "connect-circle"]
+    },
+    "commitmentNotes": {
+      "weekly": "You can meet every week, so the small-batch programmes are a great fit.",
+      "biweekly": "Every two weeks suits Connect Circle and the city meetups best.",
+      "casual": "Start with the weekend showcases and the WhatsApp community, then add more when you have time."
+    }
+  }
+}

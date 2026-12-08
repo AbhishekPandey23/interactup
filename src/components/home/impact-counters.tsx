@@ -7,10 +7,12 @@ import type { Stat } from "@/content/types";
 function Counter({ stat }: { stat: Stat }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [value, setValue] = useState(0);
+  // Start at the real number so the static page, crawlers and no-JS visitors never see "0+".
+  const [value, setValue] = useState(stat.value);
 
   useEffect(() => {
     if (!inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const controls = animate(0, stat.value, {
       duration: 1.4,
       ease: "easeOut",

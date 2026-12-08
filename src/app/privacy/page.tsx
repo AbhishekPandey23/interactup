@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { PageIntro } from "@/components/site/page-intro";
+
+export const metadata: Metadata = {
+  title: "Privacy",
+  description: "What this website collects and how InteractUp uses it.",
+};
+
+const sections = [
+  {
+    title: "Forms on this site",
+    body: "The college, brand, volunteer and contact forms do not send anything by themselves. They open WhatsApp with your details filled in, and nothing reaches InteractUp until you press send. We use what you send only to reply to you.",
+  },
+  {
+    title: "Google Forms and WhatsApp groups",
+    body: "Initiative sign-ups use Google Forms and WhatsApp groups run by InteractUp. Google's and WhatsApp's own privacy policies apply there.",
+  },
+  {
+    title: "Speaker booth microphone",
+    body: "The 30-second speaker booth asks for your microphone only after you press start. Your browser turns speech into text; in Chrome this uses Google's speech service. This site does not record, upload or keep your audio or transcript. The scorecard is worked out on your device.",
+  },
+  {
+    title: "Things saved on your device",
+    body: "The site remembers which path you picked on the home page (student, college, brand or founder) in your browser's local storage, so it can show it again next time. You can clear it by clearing your browser data.",
+  },
+  {
+    title: "Questions",
+    body: "Message the team on WhatsApp at +91 83838 48516 to ask what we hold about you or to have it deleted.",
+  },
+];
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <PageIntro title="Privacy" lead="Plain words about what this site collects. Short version: very little." />
+      <div className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
+        {sections.map((section) => (
+          <section key={section.title} className="mt-8">
+            <h2 className="text-xl font-bold">{section.title}</h2>
+            <p className="mt-2 text-pretty text-muted-foreground">{section.body}</p>
+          </section>
+        ))}
+        <p className="mt-10 text-sm text-muted-foreground">Last updated December 2026.</p>
+      </div>
+    </>
+  );
+}

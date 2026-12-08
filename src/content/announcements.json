@@ -1,0 +1,25 @@
+[
+  {
+    "id": "fluency-slots",
+    "label": "Open slots",
+    "dateLabel": "May 2026",
+    "title": "Mrs. Shukla's Fluency Sessions: Monday and Wednesday slots open",
+    "body": "Two places left. Batches stay capped at 4 people so everyone gets personal feedback.",
+    "cta": { "label": "Book a slot", "href": "https://forms.gle/SZy3e6jAoV2F4b1NA" }
+  },
+  {
+    "id": "bangalore-chapter",
+    "label": "Community",
+    "dateLabel": "May 2026",
+    "title": "Connect Circle: Bangalore city chapter meetup",
+    "body": "An offline mixer for CA, MBA and tech builders. Referrals without ego, CV feedback and new friends.",
+    "cta": { "label": "Request an invite", "href": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" }
+  },
+  {
+    "id": "five-thousand",
+    "label": "Milestone",
+    "dateLabel": "May 2026",
+    "title": "InteractUp crosses 5,000 members",
+    "body": "More than 5,000 members online, 400+ business cases solved together and 300+ students helped past stage anxiety."
+  }
+]

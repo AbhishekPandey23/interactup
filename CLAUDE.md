@@ -23,25 +23,30 @@ Avoid the dark stage/spotlight/theatre look; several competing entries already u
 - Planned: Supabase for inquiry forms, Gemini API (free tier) for the AI Guide, Vercel hosting
 
 ## Structure
-- `src/content/*.json`: ALL site copy and data (site stats and links, initiatives, events, roles). Edit content here, never hard-code it in components.
-- `src/content/types.ts`: types for the JSON; `src/lib/content.ts`: typed exports
-- `src/components/site/`: header, mobile nav, footer, page intro
-- `src/components/home/`: home sections (hero, role picker, impact counters, initiatives and events previews, partner band)
-- `src/app/<route>/page.tsx`: initiatives, events, guide, colleges, brands, impact
+- `src/content/*.json`: ALL site copy and data. Edit content here, never hard-code it in components.
+  site (stats, links, contact), initiatives (14), events, announcements, roles, immersion (colleges page),
+  impact, gallery, partners (brands, founders, volunteer), tools (speaker booth, streak ladder, quiz).
+  Links starting with `/` stay on the site; anything else opens in a new tab (`SmartLink`).
+- `src/content/types.ts`: types for the JSON; `src/lib/content.ts`: typed exports and helpers
+- `src/components/site/`: header, mobile nav (portalled dropdown), footer, nav map (`nav-links.ts`), section, page intro, SmartLink, FilterChip, InquiryForm (opens WhatsApp prefilled)
+- `src/components/<area>/`: home, initiatives, events, guide (quiz), speak (booth + scoring), grow, impact (gallery), colleges (cost estimator)
+- Routes (every section of the old one-page site has a home): `/`, `/about`, `/initiatives`, `/initiatives/[id]`, `/guide`, `/speak`, `/grow`, `/events`, `/impact`, `/colleges` (old immersion.html), `/brands`, `/founders`, `/volunteer`, `/join` (old application portal), `/contact`, `/privacy`, 404
+- The old site's team login, leaderboard and admin console are deliberately NOT rebuilt in public.
+- Images: `public/brand/logo.png`, `public/images/immersion/*` and `public/images/gallery/*` come from interactup.in. Gallery videos still load from interactup.in URLs.
 
 ## Conventions
 - Mobile-first: most students open the site on a phone. Check every page at 375px wide.
 - Brand: warm coral primary (`--primary`), off-white background, Bricolage Grotesque headings, Geist body.
-- Role accents: student orange, college indigo, brand emerald, founder amber.
+- Role accents are theme tokens in globals.css: student `primary`, `college*` (indigo), `brand*` (emerald), `founder*` (amber), plus `success*`. Don't use raw Tailwind palette classes.
 - Keep pages static where possible (Cache Components): avoid `searchParams`/`cookies` in server components unless wrapped in `<Suspense>`.
 - Run `npm run lint` and `npm run build` before every commit.
 
 ## Build plan (tick as done)
 - [x] Day 1 (Dec 4/7): scaffold, theme, content JSON, Home (hero, role picker, impact counters, previews), page stubs
-- [ ] Day 2: Initiatives filters (by category, `?category=` deep links) + detail sheet; Events with countdowns and Add to calendar (.ics)
-- [ ] Day 3: For Colleges and For Brands pages, inquiry forms -> Supabase (server action), success states
-- [ ] Day 4: AI Guide: chat route using Gemini, recommends initiatives from initiatives.json, drafts a WhatsApp join message; rule-based fallback
-- [ ] Day 5: Impact + gallery, page transitions and scroll animations, full mobile pass
+- [x] Day 2 (Dec 8): full page map (all routes above, content refreshed from the live site), initiative filters with `?category=` + detail pages, events with countdown and .ics (shown once dates exist), quiz, speaker booth, streak ladder, LinkedIn post builder, gallery, cost estimator
+- [ ] Day 3: inquiry forms -> Supabase (server action) in addition to the WhatsApp handoff; success states
+- [ ] Day 4: AI Guide: chat on `/guide` using Gemini, recommends initiatives from initiatives.json, drafts a WhatsApp join message; the quiz stays as the fallback
+- [ ] Day 5: page transitions and scroll animations, full mobile pass
 - [ ] Day 6: Lighthouse 90+, accessibility, SEO + OG images, deploy to Vercel
 - [ ] Day 7: walkthrough video (2 to 3 min), documentation, tools and AI disclosure
 - [ ] Day 8 (Dec 11): .docx with all links + Google Drive folder, check links logged out, submit on Unstop
@@ -50,6 +55,7 @@ Avoid the dark stage/spotlight/theatre look; several competing entries already u
 Live URL, GitHub repo, walkthrough video, project documentation, tools and AI disclosure: all in one .docx, plus a Google Drive folder.
 
 ## Open items
-- Verify initiative list and form links with InteractUp's current site (the site claims 14+ initiatives; 9 are listed in initiatives.json).
-- Real event dates for events.json.
+- Real event dates for events.json (countdown and Add to calendar appear automatically once set).
+- Confirm with InteractUp: testimonials and impact numbers (taken from the live site's data), streak level names, volunteer benefits (the "20-Year Sovereign Board Fund" and profit-share claims were left out on purpose), Instagram URL (`site.json` contact.instagram, hidden while empty).
+- Move gallery videos off interactup.in URLs (YouTube or Vercel Blob) before InteractUp switches domains.
 - Read the "Round 1 Rules & Guidelines" (Unstop round page / WhatsApp group) for any extra format rules.

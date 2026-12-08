@@ -1,17 +1,23 @@
 {
   "name": "InteractUp",
   "tagline": "You don't have to be great to start, but you have to start to be great.",
-  "description": "A national youth community where students conquer stage fear, build real friendships and lead initiatives. 100% free to join.",
+  "description": "A national youth community where students beat stage fear, build real friendships and lead initiatives. 100% free to join.",
+  "mission": "InteractUp started with one goal: help college students, young MBAs and early professionals find their voice. We replace stage anxiety with practice, and transactional networking with a peer-led community that actually has your back.",
   "stats": [
-    { "value": 5000, "suffix": "+", "label": "Students empowered" },
-    { "value": 45, "suffix": "+", "label": "Partner colleges" },
-    { "value": 120, "suffix": "+", "label": "Speaking and debate showcases" },
-    { "value": 14, "suffix": "+", "label": "Active initiatives" }
+    { "value": 5000, "suffix": "+", "label": "Members active online" },
+    { "value": 14, "suffix": "+", "label": "Active initiatives" },
+    { "value": 45, "suffix": "+", "label": "Campus chapters" },
+    { "value": 120, "suffix": "+", "label": "National speaking showcases" }
   ],
+  "contact": {
+    "phoneDisplay": "+91 83838 48516",
+    "phone": "918383848516",
+    "instagram": ""
+  },
   "links": {
     "whatsappCommunity": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0",
+    "whatsappSpeakingGroup": "https://chat.whatsapp.com/DP8whg5bU2RAB50nalQCEU",
     "whatsappContact": "https://wa.me/918383848516",
-    "partnerForm": "https://forms.gle/EJ5njy2RpcLyCZdo7",
     "pitchDeckForm": "https://forms.gle/HYiU5XBBmQqhFTzx6"
   }
 }

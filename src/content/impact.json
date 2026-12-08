@@ -1,0 +1,27 @@
+{
+  "lead": "Where nervous talkers become confident leaders. A peer-led community of college students, young MBAs and early professionals across India.",
+  "metrics": [
+    { "value": "5,000+", "label": "Active members", "note": "Students and young professionals online" },
+    { "value": "120+", "label": "National showcases", "note": "Impromptu and parliamentary formats" },
+    { "value": "45+", "label": "Campus chapters", "note": "From B-schools to regional universities" },
+    { "value": "15,000+", "label": "Peer connections", "note": "Friends, not business cards" },
+    { "value": "400+", "label": "Business cases solved", "note": "In team casing challenges" },
+    { "value": "300+", "label": "Students past stage fear", "note": "Through fluency sessions and showcases" }
+  ],
+  "pillars": [
+    { "title": "Speak without a script", "body": "Members practise spontaneous 2-minute topics and get kind, instant feedback until the fear fades." },
+    { "title": "Peers, not hierarchy", "body": "First-year undergrads meet MBA scholars and startup founders as equals. Nobody is here to show off." },
+    { "title": "Ready for placements", "body": "Case studies, group discussions and interview storytelling, practised before they count." },
+    { "title": "Room to breathe", "body": "Burnout and loneliness are real. Wellness circles give members a safe place to be heard." }
+  ],
+  "highlights": [
+    { "tag": "Flagship event", "title": "National Inter-College Impromptu Debate Championship", "body": "Over 1,200 delegates from 35 campuses competed in spontaneous clash rounds, judged by experienced debaters and corporate alumni." },
+    { "tag": "Outreach", "title": "Equal Expression Fellowship", "body": "Free speaking and English fluency coaching for more than 850 students from tier-2 and tier-3 colleges." },
+    { "tag": "Mentorship", "title": "Corporate Leaders Fireside and Casing Conclave", "body": "Industry directors and consulting alumni ran case masterclasses and boardroom communication simulations." }
+  ],
+  "testimonials": [
+    { "quote": "In my first week at B-school I shook every time a professor called my name. Four weeks at InteractUp rewired my confidence.", "name": "Arjun S.", "role": "MBA student, class of 2026" },
+    { "quote": "Most college clubs are about ego and hierarchy. InteractUp is the opposite: people genuinely cheer for your growth.", "name": "Rhea K.", "role": "Undergraduate leader, Delhi chapter" },
+    { "quote": "The Connect Circles got me through placement season. Having that many supportive peers behind you changes everything.", "name": "Tanvi M.", "role": "Core Committee member" }
+  ]
+}

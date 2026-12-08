@@ -1,19 +1,11 @@
-export function PageIntro({ title, lead }: { title: string; lead: string }) {
-  return (
-    <div className="mx-auto max-w-6xl px-4 pt-14 pb-6 sm:px-6">
-      <h1 className="text-4xl font-bold sm:text-5xl">{title}</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{lead}</p>
-    </div>
-  );
-}
+import type { ReactNode } from "react";
 
-export function BuildingNote({ day, what }: { day: string; what: string }) {
+export function PageIntro({ title, lead, children }: { title: string; lead: string; children?: ReactNode }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-      <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-muted-foreground">
-        <p className="font-semibold text-foreground">Being built: {day}</p>
-        <p className="mt-1">{what}</p>
-      </div>
+    <div className="mx-auto max-w-6xl px-4 pt-12 pb-6 sm:px-6 sm:pt-16">
+      <h1 className="max-w-3xl text-4xl font-bold text-balance sm:text-5xl">{title}</h1>
+      <p className="mt-3 max-w-2xl text-lg text-pretty text-muted-foreground">{lead}</p>
+      {children && <div className="mt-6 flex flex-wrap gap-3">{children}</div>}
     </div>
   );
 }
